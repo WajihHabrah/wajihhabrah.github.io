@@ -2,15 +2,15 @@
 <html lang="sv" dir="ltr">
 
 <head>
-    <meta charset="UTF-8">
+  <meta charset="UTF-8">
 
-    <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
 
-    <link rel="stylesheet" href="../../assets/css/shared.css">
+  <link rel="stylesheet" href="../../assets/css/shared.css">
 
-    <link rel="stylesheet" href="../../assets/css/project.css">
+  <link rel="stylesheet" href="../../assets/css/project.css">
 
-    <script type="importmap">
+  <script type="importmap">
         {
             "imports": {
                 "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
@@ -19,31 +19,34 @@
         }
     </script>
 
-    <script type="module" src="../../assets/js/model-loader.js"></script>
+  <script type="module" src="../../assets/js/model-loader.js"></script>
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Masterexamensarbete av Wajih Habrah: utveckling av en robotbaserad knäfantom med antagonistisk drivning, inbyggda sensorer, ROS 2 och en digital tvilling i Unity.">
+  <meta name="description"
+    content="Masterexamensarbete av Wajih Habrah: utveckling av en robotbaserad knäfantom med antagonistisk drivning, inbyggda sensorer, ROS 2 och en digital tvilling i Unity.">
 
-    <title>
-        Masterexamensarbete: Robotic Phantom Knee och digital tvilling | Wajih Habrah
-    </title>
+  <title>
+    Masterexamensarbete: Robotic Phantom Knee och digital tvilling | Wajih Habrah
+  </title>
 
-    <meta property="og:type" content="website">
+  <meta property="og:type" content="website">
 
-    <meta property="og:title" content="Robotic Phantom Knee och digital tvilling | Wajih Habrah">
+  <meta property="og:title" content="Robotic Phantom Knee och digital tvilling | Wajih Habrah">
 
-    <meta property="og:description" content="Ett masterexamensarbete om utveckling av en robotbaserad knäfantom med antagonistisk drivning, inbyggda sensorer, ROS 2 och en digital tvilling i Unity.">
+  <meta property="og:description"
+    content="Ett masterexamensarbete om utveckling av en robotbaserad knäfantom med antagonistisk drivning, inbyggda sensorer, ROS 2 och en digital tvilling i Unity.">
 
-    <meta property="og:url" content="https://wajihhabrah.github.io/sv/projects/robotic-phantom-knee-digital-twin-sv.html">
+  <meta property="og:url" content="https://wajihhabrah.github.io/sv/projects/robotic-phantom-knee-digital-twin-sv.html">
 
-    <meta property="og:image" content="https://wajihhabrah.github.io/assets/images/projects/robotic-phantom-knee-overview.png">
+  <meta property="og:image"
+    content="https://wajihhabrah.github.io/assets/images/projects/robotic-phantom-knee-overview.png">
 
-    <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="canonical" href="https://wajihhabrah.github.io/sv/projects/robotic-phantom-knee-digital-twin-sv.html">
+  <link rel="canonical" href="https://wajihhabrah.github.io/sv/projects/robotic-phantom-knee-digital-twin-sv.html">
 
-    <script type="application/ld+json">
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
@@ -82,230 +85,1081 @@
   }
 }
 </script>
-<script src="../../assets/js/project.js" defer></script>
-<meta property="og:locale" content="sv_SE">
-<meta property="og:locale:alternate" content="en_US">
-<link rel="alternate" hreflang="en" href="https://wajihhabrah.github.io/projects/robotic-phantom-knee-digital-twin.html">
-<link rel="alternate" hreflang="sv" href="https://wajihhabrah.github.io/sv/projects/robotic-phantom-knee-digital-twin-sv.html">
-<meta property="og:locale:alternate" content="ar_AR">
-<link rel="alternate" hreflang="ar" href="https://wajihhabrah.github.io/ar/projects/robotic-phantom-knee-digital-twin-ar.html">
-<link rel="alternate" hreflang="x-default" href="https://wajihhabrah.github.io/projects/robotic-phantom-knee-digital-twin.html">
+  <script src="../../assets/js/project.js" defer></script>
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:locale:alternate" content="en_US">
+  <link rel="alternate" hreflang="en"
+    href="https://wajihhabrah.github.io/projects/robotic-phantom-knee-digital-twin.html">
+  <link rel="alternate" hreflang="sv"
+    href="https://wajihhabrah.github.io/sv/projects/robotic-phantom-knee-digital-twin-sv.html">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <link rel="alternate" hreflang="ar"
+    href="https://wajihhabrah.github.io/ar/projects/robotic-phantom-knee-digital-twin-ar.html">
+  <link rel="alternate" hreflang="x-default"
+    href="https://wajihhabrah.github.io/projects/robotic-phantom-knee-digital-twin.html">
 </head>
 
 <body>
-    <a class="skip-link" href="#main-content">Hoppa till innehållet</a><nav class="site-nav" aria-label="Huvudnavigation"><div class="nav-inner">
+  <a class="skip-link" href="#main-content">Hoppa till innehållet</a>
+  <nav class="site-nav" aria-label="Huvudnavigation">
+    <div class="nav-inner">
       <a class="brand" href="../index.html">Wajih Habrah</a>
       <div class="nav-actions">
-<a class="back-link" href="../index.html#projects">Tillbaka till projekten</a><div class="language-switcher" role="group" aria-label="Välj språk">
-<a class="language-link" lang="en" dir="ltr" title="English" href="../../projects/robotic-phantom-knee-digital-twin.html" hreflang="en" aria-label="Read this page in English">EN</a><span class="language-link" lang="sv" dir="ltr" title="Svenska" aria-current="page" aria-label="Svenska">SV</span><a class="language-link" lang="ar" dir="rtl" title="العربية" href="../../ar/projects/robotic-phantom-knee-digital-twin-ar.html" hreflang="ar" aria-label="عرض هذه الصفحة بالعربية">العربية</a>
-</div>
-</div>
-    </div></nav><header>
+        <a class="back-link" href="../index.html#projects">Tillbaka till projekten</a>
+        <div class="language-switcher" role="group" aria-label="Välj språk">
+          <a class="language-link" lang="en" dir="ltr" title="English"
+            href="../../projects/robotic-phantom-knee-digital-twin.html" hreflang="en"
+            aria-label="Read this page in English">EN</a><span class="language-link" lang="sv" dir="ltr" title="Svenska"
+            aria-current="page" aria-label="Svenska">SV</span><a class="language-link" lang="ar" dir="rtl"
+            title="العربية" href="../../ar/projects/robotic-phantom-knee-digital-twin-ar.html" hreflang="ar"
+            aria-label="عرض هذه الصفحة بالعربية">العربية</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <header>
+    <div>
+      <p class="category">Masterexamensarbete · Medicinsk teknik</p>
+      <h1>Robotic Phantom Knee och digital tvilling</h1>
+      <p class="summary">Ett masterexamensarbete som förenar mekanisk konstruktion, inbyggda sensorer, ROS 2 och Unity i
+        en bänkbaserad plattform för tidig forskning om exoskelett och rehabiliteringsrobotik.</p>
+      <div class="action-links header-actions">
+        <a class="button secondary" href="https://hdl.handle.net/20.500.12380/311285" target="_blank"
+          rel="noopener noreferrer" hreflang="en">Läs examensarbetet hos Chalmers</a>
+      </div>
+      <dl class="experience-facts">
+        <div class="experience-fact">
+          <dt>Min roll</dt>
+          <dd>Konstruktion, integration och testning</dd>
+        </div>
+        <div class="experience-fact">
+          <dt>Omfattning</dt>
+          <dd>Forskningsprototyp med en frihetsgrad</dd>
+        </div>
+        <div class="experience-fact">
+          <dt>Lärosäte och år</dt>
+          <dd>Chalmers tekniska högskola · 2026</dd>
+        </div>
+      </dl>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-navigation" role="navigation" aria-label="Projektets avsnitt">
+      <div class="page-navigation-links">
+        <a href="#overview">Översikt</a><a href="#demonstration">Demonstration</a><a
+          href="#interactive-explorer">3D-visning</a><a href="#contribution">Mitt bidrag</a><a
+          href="#architecture">Arkitektur</a><a href="#components">Komponenter</a><a href="#results">Resultat</a><a
+          href="#publication">Examensarbete</a>
+      </div>
+    </div>
+    <section id="overview">
+      <h2>Projektets mål</h2>
+      <div class="case-intro-grid">
         <div>
-<p class="category">Masterexamensarbete · Medicinsk teknik</p>
-<h1>Robotic Phantom Knee och digital tvilling</h1>
-<p class="summary">Ett masterexamensarbete som förenar mekanisk konstruktion, inbyggda sensorer, ROS 2 och Unity i en bänkbaserad plattform för tidig forskning om exoskelett och rehabiliteringsrobotik.</p>
-<div class="action-links header-actions">
-<a class="button" href="#demonstration">Spela upp projektdemonstrationen</a><a class="button secondary" href="https://hdl.handle.net/20.500.12380/311285" target="_blank" rel="noopener noreferrer" hreflang="en">Läs examensarbetet hos Chalmers</a>
-</div>
-<dl class="experience-facts">
-<div class="experience-fact">
-<dt>Min roll</dt>
-<dd>Konstruktion, integration och testning</dd>
-</div>
-<div class="experience-fact">
-<dt>Omfattning</dt>
-<dd>Forskningsprototyp med en frihetsgrad</dd>
-</div>
-<div class="experience-fact">
-<dt>Lärosäte och år</dt>
-<dd>Chalmers tekniska högskola · 2026</dd>
-</div>
-</dl>
-</div></header>
+          <p>Tidig utveckling av exoskelett kräver kontrollerade och upprepbara tester. Jag utvecklade en robotbaserad
+            knäfantom för att undersöka drivning, sensormätning och mekanisk interaktion, med en digital representation
+            kopplad till det fysiska systemet.</p>
+          <p>Prototypen kombinerar antagonistisk drivning, en elastisk mekanism och pneumatisk simulering av mjukvävnad.
+            En Raspberry Pi kopplar den fysiska plattformen till Unity via ROS 2 och överför kommandon och återkoppling
+            från systemet.</p>
+        </div>
+        <figure class="zoomable-figure">
 
-    <main id="main-content"><div class="page-navigation" role="navigation" aria-label="Projektets avsnitt"><div class="page-navigation-links">
-<a href="#overview">Översikt</a><a href="#demonstration">Demonstration</a><a href="#contribution">Mitt bidrag</a><a href="#architecture">Arkitektur</a><a href="#results">Resultat</a><a href="#interactive-explorer">3D-visning</a><a href="#publication">Examensarbete</a>
-</div></div>
-<section id="overview"><h2>Projektets mål</h2>
-<div class="case-intro-grid">
-<div>
-<p>Tidig utveckling av exoskelett kräver kontrollerade och upprepbara tester. Jag utvecklade en robotbaserad knäfantom för att undersöka drivning, sensormätning och mekanisk interaktion, med en digital representation kopplad till det fysiska systemet.</p>
-<p>Prototypen kombinerar antagonistisk drivning, en elastisk mekanism och pneumatisk simulering av mjukvävnad. En Raspberry Pi kopplar den fysiska plattformen till Unity via ROS 2 och överför kommandon och återkoppling från systemet.</p>
-</div>
-<figure class="zoomable-figure">
+          <button class="image-zoom-trigger" type="button" data-image-dialog="platform-overview-dialog"
+            aria-label="Öppna en större bild av den robotbaserade knäfantomen">
 
-                <button class="image-zoom-trigger" type="button" data-image-dialog="platform-overview-dialog" aria-label="Öppna en större bild av den robotbaserade knäfantomen">
+            <img class="project-image" src="../../assets/images/projects/robotic-phantom-knee-overview.png"
+              alt="Transparent rendering av Robotic Phantom Knee som visar de inre mekaniska, robotiska, pneumatiska och elektroniska komponenterna"
+              loading="lazy" decoding="async" width="2098" height="1248">
 
-                    <img class="project-image" src="../../assets/images/projects/robotic-phantom-knee-overview.png" alt="Transparent rendering av Robotic Phantom Knee som visar de inre mekaniska, robotiska, pneumatiska och elektroniska komponenterna" loading="lazy" decoding="async" width="2098" height="1248">
+            <span class="zoom-hint">
+              Visa större ↗
+            </span>
 
-                    <span class="zoom-hint">
-                        Visa större ↗
-                    </span>
+          </button>
 
-                </button>
+          <figcaption class="image-caption">
+            Transparent rendering av Robotic Phantom Knee som visar de integrerade mekaniska, robotiska, pneumatiska och
+            elektroniska komponenterna.
+          </figcaption>
 
-                <figcaption class="image-caption">
-                    Transparent rendering av Robotic Phantom Knee som visar de integrerade mekaniska, robotiska, pneumatiska och elektroniska komponenterna.
-                </figcaption>
+        </figure>
 
-            </figure>
+      </div>
+      <dialog class="image-dialog" id="platform-overview-dialog"
+        aria-label="Översiktsbild av den robotbaserade knäfantomen">
+
+        <button class="dialog-close" type="button" data-dialog-close aria-label="Stäng den förstorade systemöversikten">
+          ×
+        </button>
+
+        <img class="dialog-image" src="../../assets/images/projects/robotic-phantom-knee-overview.png"
+          alt="Förstorad transparent rendering av Robotic Phantom Knee och dess inre komponenter" loading="lazy"
+          decoding="async" width="2098" height="1248">
+
+      </dialog>
+    </section>
+    <section id="demonstration">
+      <h2>Projektdemonstration</h2>
+      <p>Se funktionsprincipen, modellering och tillverkning, montering, hårdvaruintegration, Unity-gränssnittet och
+        testning av delar av systemet.</p>
+      <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/lWRFAtuQzvM" title="Projektdemonstration av Robotic Phantom Knee"
+          width="560" height="315" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </section>
+    <section id="interactive-explorer">
+      <h2>Utforska konstruktionen i 3D</h2>
+
+      <p>Den här webbaserade visningen visar den mekaniska konstruktionen och dess delar. Den digitala tvillingen som är
+        kopplad till ROS finns i Unity-miljön som visas i projektdemonstrationen.</p>
+
+      <figure class="interactive-model-figure">
+
+        <div class="interactive-model-shell">
+
+          <div class="model-intro" id="model-intro">
+            <img src="../../assets/images/projects/robotic-phantom-knee-overview.png"
+              alt="Den robotbaserade knäfantomens mekaniska konstruktion" loading="lazy" decoding="async" width="2098"
+              height="1248">
+            <div class="model-intro-copy">
+              <p id="model-message" role="status">Bilden finns alltid tillgänglig. För att utforska enskilda delar
+                behövs JavaScript och stöd för 3D-grafik.</p>
+              <div class="action-links">
+                <button class="button secondary" type="button" id="retry-model" hidden>Försök igen</button><a
+                  href="../../assets/images/projects/robotic-phantom-knee-overview.png" target="_blank"
+                  rel="noopener noreferrer">Visa större bild</a>
+              </div>
+            </div>
+          </div>
+          <div class="model-toolbar" role="group" aria-label="Kontroller för 3D-modellen" hidden="">
+
+            <label class="part-select-label" for="model-part-select">Välj en komponent<select id="model-part-select">
+                <option value="">Välj en komponent</option>
+              </select></label><button class="model-tool is-active" type="button" data-transform-mode="select"
+              aria-pressed="true">
+              Markera
+            </button>
+
+            <button class="model-tool" type="button" data-transform-mode="translate" aria-pressed="false">
+              Flytta
+            </button>
+
+            <button class="model-tool" type="button" data-transform-mode="rotate" aria-pressed="false">
+              Rotera
+            </button>
+
+            <button class="model-tool" type="button" data-model-action="explode">
+              Sprängvy
+            </button>
+
+            <button class="model-tool" type="button" data-model-action="hide" disabled>
+              Dölj delen
+            </button>
+
+            <button class="model-tool" type="button" data-model-action="show-all">
+              Visa alla
+            </button>
+
+            <button class="model-tool" type="button" data-model-action="reset">
+              Återställ
+            </button>
+
+            <span class="selected-part-name" id="selected-part-name" aria-live="polite">
+              Ingen del vald
+            </span>
+
+          </div>
+
+          <div class="interactive-model" id="interactive-model"
+            aria-label="Interaktiv 3D-modell av Robotic Phantom Knee" hidden="">
+
+            <div class="model-interaction-hint" id="model-interaction-hint" aria-hidden="true">
+
+              <img class="model-controls-prompt" src="../../assets/images/model-viewer-hand-prompt.svg" alt=""
+                loading="lazy" decoding="async">
 
             </div>
-<dialog class="image-dialog" id="platform-overview-dialog" aria-label="Översiktsbild av den robotbaserade knäfantomen">
 
-                <button class="dialog-close" type="button" data-dialog-close aria-label="Stäng den förstorade systemöversikten">
-                    ×
-                </button>
+          </div>
 
-                <img class="dialog-image" src="../../assets/images/projects/robotic-phantom-knee-overview.png" alt="Förstorad transparent rendering av Robotic Phantom Knee och dess inre komponenter" loading="lazy" decoding="async" width="2098" height="1248">
+          <div class="model-loading" id="model-loading" role="status" hidden="">
+            Laddar 3D-modellen…
+          </div>
 
-            </dialog>
-        </section><section id="demonstration"><h2>Projektdemonstration</h2>
-<p>Se funktionsprincipen, modellering och tillverkning, montering, hårdvaruintegration, Unity-gränssnittet och testning av delar av systemet.</p>
-      <div class="video-container" data-video-id="lWRFAtuQzvM" data-video-title="Spela upp projektdemonstrationen"><a class="video-launch" href="https://www.youtube.com/watch?v=lWRFAtuQzvM" target="_blank" rel="noopener noreferrer"><img src="../../assets/images/projects/robotic-phantom-knee-overview.png" alt="" loading="lazy" decoding="async" width="2098" height="1248"><span>Spela upp projektdemonstrationen <span aria-hidden="true">▶</span></span></a></div>
-      <p class="video-caption"><a href="https://www.youtube.com/watch?v=lWRFAtuQzvM" target="_blank" rel="noopener noreferrer">Se på YouTube</a></p></section><section id="contribution"><h2>Mitt tekniska bidrag</h2>
-<ul class="contribution-list">
-<li>
-<strong>Konstruktion och prototyputveckling:</strong> Utvecklade knämekanismen och specialanpassade komponenter med Blender och 3D-utskrift och integrerade därefter ställdonen och de pneumatiska komponenterna.</li>
-<li>
-<strong>Hårdvaruintegration:</strong> Anslöt robotställdonen och de distribuerade sensorerna samt implementerade kedjan för datainsamling och styrning.</li>
-<li>
-<strong>ROS 2-arkitektur:</strong> Strukturerade noder för kommunikation med ställdon, sensordata och integration av delsystem.</li>
-<li>
-<strong>Digital tvilling:</strong> Utvecklade Unity-miljön och den dubbelriktade anslutningen för styrkommandon och återkoppling från det fysiska systemet.</li>
-<li>
-<strong>Testning:</strong> Utförde stegvisa tester av delsystem och delar av den integrerade plattformen samt dokumenterade implementerade funktioner och begränsningar i integrationen.</li>
-</ul></section><section id="architecture"><h2>Systemarkitektur och tekniska val</h2>
-<p>En Raspberry Pi 5 med Ubuntu 24.04 och ROS 2 Jazzy kopplar samman ställdonen, sensorerna och den digitala tvillingen i Unity. Separata noder delar upp delsystemens funktioner så att de kan utvecklas och testas stegvis.</p>
-<figure class="zoomable-figure">
+        </div>
 
-                <button class="image-zoom-trigger" type="button" data-image-dialog="architecture-image-dialog" aria-label="Öppna en större bild av systemarkitekturen">
+        <figcaption class="image-caption">
+          Klicka på en komponent för att markera den. Använd Flytta eller Rotera för att ändra den valda delens läge,
+          eller Sprängvy för att undersöka hela konstruktionen.
+        </figcaption>
 
-                    <img class="project-image" src="../../assets/images/projects/robotic-phantom-knee-system-architecture.png" alt="Systemarkitektur för Robotic Phantom Knee med dubbelriktad kommunikation mellan Unity, Raspberry Pi med Ubuntu och ROS 2 samt den fysiska robotplattformen" loading="lazy" decoding="async" width="4636" height="2037">
+      </figure>
+      <p class="model-keyboard-help" id="model-keyboard-help">Tangentbord: fokusera modellen med Tab eller klicka i den.
+        Använd piltangenterna för att panorera, + eller − för att zooma och 0 för att återställa. Välj enskilda delar i
+        komponentlistan.</p>
+    </section>
+    <section id="contribution">
+      <h2>Mitt tekniska bidrag</h2>
+      <ul class="contribution-list">
+        <li>
+          <strong>Konstruktion och prototyputveckling:</strong> Utvecklade knämekanismen och specialanpassade
+          komponenter med Blender och 3D-utskrift och integrerade därefter ställdonen och de pneumatiska komponenterna.
+        </li>
+        <li>
+          <strong>Hårdvaruintegration:</strong> Anslöt robotställdonen och de distribuerade sensorerna samt
+          implementerade kedjan för datainsamling och styrning.
+        </li>
+        <li>
+          <strong>ROS 2-arkitektur:</strong> Strukturerade noder för kommunikation med ställdon, sensordata och
+          integration av delsystem.
+        </li>
+        <li>
+          <strong>Digital tvilling:</strong> Utvecklade Unity-miljön och den dubbelriktade anslutningen för
+          styrkommandon och återkoppling från det fysiska systemet.
+        </li>
+        <li>
+          <strong>Testning:</strong> Utförde stegvisa tester av delsystem och delar av den integrerade plattformen samt
+          dokumenterade implementerade funktioner och begränsningar i integrationen.
+        </li>
+      </ul>
+    </section>
+    <section id="architecture">
+      <h2>Systemarkitektur och tekniska val</h2>
+      <p>En Raspberry Pi 5 med Ubuntu 24.04 och ROS 2 Jazzy kopplar samman ställdonen, sensorerna och den digitala
+        tvillingen i Unity. Separata noder delar upp delsystemens funktioner så att de kan utvecklas och testas stegvis.
+      </p>
+      <figure class="zoomable-figure">
 
-                    <span class="zoom-hint">
-                        Visa större ↗
-                    </span>
+        <button class="image-zoom-trigger" type="button" data-image-dialog="architecture-image-dialog"
+          aria-label="Öppna en större bild av systemarkitekturen">
 
-                </button>
+          <img class="project-image" src="../../assets/images/projects/robotic-phantom-knee-system-architecture.png"
+            alt="Systemarkitektur för Robotic Phantom Knee med dubbelriktad kommunikation mellan Unity, Raspberry Pi med Ubuntu och ROS 2 samt den fysiska robotplattformen"
+            loading="lazy" decoding="async" width="4636" height="2037">
 
-                <figcaption class="image-caption">
-                    Kommunikationsarkitektur för Robotic Phantom Knee som kopplar samman Unity-miljön, ROS 2 på Raspberry Pi 5 och den fysiska robotplattformen.
-                </figcaption>
+          <span class="zoom-hint">
+            Visa större ↗
+          </span>
 
-            </figure>
+        </button>
 
-            <dialog class="image-dialog" id="architecture-image-dialog" aria-label="Bild av systemarkitekturen">
+        <figcaption class="image-caption">
+          Kommunikationsarkitektur för Robotic Phantom Knee som kopplar samman Unity-miljön, ROS 2 på Raspberry Pi 5 och
+          den fysiska robotplattformen.
+        </figcaption>
 
-                <button class="dialog-close" type="button" data-dialog-close aria-label="Stäng den förstorade arkitekturbilden">
-                    ×
-                </button>
+      </figure>
 
-                <img class="dialog-image" src="../../assets/images/projects/robotic-phantom-knee-system-architecture.png" alt="Förstorad bild av systemarkitekturen för Robotic Phantom Knee och dess digitala tvilling" loading="lazy" decoding="async" width="4636" height="2037">
+      <dialog class="image-dialog" id="architecture-image-dialog" aria-label="Bild av systemarkitekturen">
 
-            </dialog>
-        <details class="technical-details"><summary>Mekanism och antagonistisk drivning</summary><p>Två ställdon som kan drivas baklänges av yttre krafter har utväxlingarna 19:1 och 5:1. Det andra ställdonet följer det första inom ett justerbart rörelseband. En elastisk mekanism ger möjlighet att undersöka eftergivlighet och variabel styvhet.</p></details><details class="technical-details"><summary>Pneumatiskt system</summary><p>Uppblåsbara kammare bildar ett eftergivligt yttre lager runt knästrukturen. En pump, en behållare, ventiler och tryckmätning möjliggör tryckreglering, uppblåsning och kontrollerad lufttömning.</p></details><details class="technical-details"><summary>Inbyggda sensorsystem</summary><p>Moduler på lår och underben använder FeatherS3-mikrokontroller med tröghetssensorer av typen ISM330DHCX, magnetometrar av typen MMC5983MA och temperatursensorer av typen TMP117. Separata ROS 2-noder för in deras data i styrplattformen.</p></details><details class="technical-details"><summary>Kommunikation och Unity-gränssnitt</summary><p>Kommandon överförs från Unity till det fysiska systemet via ROS–TCP. Återkoppling från ställdon och sensorer uppdaterar den digitala representationen. Gränssnittet används för att övervaka systemets tillstånd och justera experimentparametrar.</p></details></section><section id="results"><h2>Testning, resultat och begränsningar</h2>
-<p>Examensarbetet dokumenterar utvärdering av delsystem och delar av den integrerade plattformen. I det officiella sammandraget redovisas bland annat följande resultat:</p>
-<div class="results-grid">
-<article class="information-card"><h3>Digital kommunikation</h3>
-<p>Stabil dataöverföring via ROS–TCP vid validering av delsystem.</p></article><article class="information-card"><h3>Tryckreglering</h3>
-<p>Tryckföljning med återkopplad reglering, lämplig för pneumatiska bänkförsök.</p></article><article class="information-card"><h3>Säkerhetsfunktioner</h3>
-<p>Tester av nödstopp och lufttömning.</p></article><article class="information-card"><h3>Följning och rörelsebegränsning</h3>
-<p>Projektdemonstrationen visar hur bandet för relativ rörelse kan justeras från 0° till ungefär ±38°.</p></article>
-</div>
-<p class="results-note">Detta är en forskningsprototyp. Fortsatt biomekanisk karakterisering, utvärdering av styvhet och heltäckande validering på systemnivå återstår som utvecklingsområden. Examensarbetet beskriver försöksuppställningen och begränsningarna.</p>
-<a href="https://hdl.handle.net/20.500.12380/311285" target="_blank" rel="noopener noreferrer" hreflang="en">Läs examensarbetet hos Chalmers</a></section><section id="interactive-explorer">
-            <h2>Utforska konstruktionen i 3D</h2>
+        <button class="dialog-close" type="button" data-dialog-close aria-label="Stäng den förstorade arkitekturbilden">
+          ×
+        </button>
 
-            <p>Den här webbaserade visningen visar den mekaniska konstruktionen och dess delar. Den digitala tvillingen som är kopplad till ROS finns i Unity-miljön som visas i projektdemonstrationen.</p>
+        <img class="dialog-image" src="../../assets/images/projects/robotic-phantom-knee-system-architecture.png"
+          alt="Förstorad bild av systemarkitekturen för Robotic Phantom Knee och dess digitala tvilling" loading="lazy"
+          decoding="async" width="4636" height="2037">
 
-            <figure class="interactive-model-figure">
+      </dialog>
+      <details class="technical-details">
+        <summary>Mekanism och antagonistisk drivning</summary>
+        <p>Två ställdon som kan drivas baklänges av yttre krafter har utväxlingarna 19:1 och 5:1. Det andra ställdonet
+          följer det första inom ett justerbart rörelseband. En elastisk mekanism ger möjlighet att undersöka
+          eftergivlighet och variabel styvhet.</p>
+      </details>
+      <details class="technical-details">
+        <summary>Pneumatiskt system</summary>
+        <p>Uppblåsbara kammare bildar ett eftergivligt yttre lager runt knästrukturen. En pump, en behållare, ventiler
+          och tryckmätning möjliggör tryckreglering, uppblåsning och kontrollerad lufttömning.</p>
+      </details>
+      <details class="technical-details">
+        <summary>Inbyggda sensorsystem</summary>
+        <p>Moduler på lår och underben använder FeatherS3-mikrokontroller med tröghetssensorer av typen ISM330DHCX,
+          magnetometrar av typen MMC5983MA och temperatursensorer av typen TMP117. Separata ROS 2-noder för in deras
+          data i styrplattformen.</p>
+      </details>
+      <details class="technical-details">
+        <summary>Kommunikation och Unity-gränssnitt</summary>
+        <p>Kommandon överförs från Unity till det fysiska systemet via ROS–TCP. Återkoppling från ställdon och sensorer
+          uppdaterar den digitala representationen. Gränssnittet används för att övervaka systemets tillstånd och
+          justera experimentparametrar.</p>
+      </details>
+    </section>
+    <section id="components" class="component-inventory" aria-labelledby="components-title">
+      <h2 id="components-title">Hårdvara &amp; komponenter</h2>
+      <p>Projektet kombinerar ställdon, sensorer och pneumatik med strömförsörjning, slangar, kablar och kontakter som
+        behövs för integrationen. Komponenterna nedan är grupperade efter funktion.</p>
+      <p class="component-inventory-count">48 inköpsposter · 8 kategorier</p>
+      <p class="component-inventory-intro">Antalen följer inköpslistan, inklusive rullar, förpackningar och satser; de
+        anger inte hur många delar som monterades. Länkarna går till tillverkaren där det är möjligt, annars till en
+        leverantör. Öppna en kategori för att se posterna.</p>
+      <div class="component-groups">
+        <details class="component-group" open>
+          <summary><span class="component-group-title">Drivning &amp; mekanik</span><span
+              class="component-group-count"><bdi>3</bdi> poster</span></summary>
+          <div class="component-group-body">
+            <table class="component-table" role="table">
+              <caption class="component-sr-only">Drivning &amp; mekanik</caption>
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">Komponent / modell</th>
+                  <th scope="col" role="columnheader">Antal</th>
+                  <th scope="col" role="columnheader">Produktlänk</th>
+                </tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row" data-component-source="Övriga återförsäljare:5">
+                  <th scope="row" role="rowheader"><span class="component-name">Koala BEAR-ställdon</span><span
+                      class="component-model"><bdi dir="ltr">Westwood Robotics · KB02</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>1</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://store.westwoodrobotics.io/product/koala-bear/" target="_blank"
+                        rel="noopener noreferrer"><bdi>Westwood Robotics</bdi><span aria-hidden="true">
+                          ↗</span></a><span class="component-link-kind">Tillverkare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="Övriga återförsäljare:6">
+                  <th scope="row" role="rowheader"><span class="component-name">Koala BEAR Muscle
+                      Build-ställdon</span><span class="component-model"><bdi dir="ltr">Westwood Robotics ·
+                        KBMB02</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>1</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://store.westwoodrobotics.io/product/panda-bear/" target="_blank"
+                        rel="noopener noreferrer"><bdi>Westwood Robotics</bdi><span aria-hidden="true">
+                          ↗</span></a><span class="component-link-kind">Tillverkare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="Svenska återförsäljare:5">
+                  <th scope="row" role="rowheader"><span class="component-name">Lesjöfors-fjäder</span><span
+                      class="component-model"><bdi dir="ltr">SCS-15x15x5 · 925</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>1</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://shop.lesjofors.com/se/en-US/all-products/flat-springs/scs-15x15x5-925/"
+                        target="_blank" rel="noopener noreferrer"><bdi>Lesjöfors</bdi><span aria-hidden="true">
+                          ↗</span></a><span class="component-link-kind">Ursprunglig inköpslänk</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details class="component-group">
+          <summary><span class="component-group-title">Datorer &amp; kommunikation</span><span
+              class="component-group-count"><bdi>4</bdi> poster</span></summary>
+          <div class="component-group-body">
+            <table class="component-table" role="table">
+              <caption class="component-sr-only">Datorer &amp; kommunikation</caption>
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">Komponent / modell</th>
+                  <th scope="col" role="columnheader">Antal</th>
+                  <th scope="col" role="columnheader">Produktlänk</th>
+                </tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row" data-component-source="Dustin:5">
+                  <th scope="row" role="rowheader"><span class="component-name">Raspberry Pi 5</span><span
+                      class="component-model"><bdi dir="ltr">16 GB RAM</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>1</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.raspberrypi.com/products/raspberry-pi-5/" target="_blank"
+                        rel="noopener noreferrer"><bdi>Raspberry Pi</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Tillverkare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="Digikey:13">
+                  <th scope="row" role="rowheader"><span
+                      class="component-name">FeatherS3-mikrokontrollerkort</span><span class="component-model"><bdi
+                        dir="ltr">Unexpected Maker · FeatherS3 / FeatherS3[D]</bdi></span><span
+                      class="component-row-note">Se anmärkningar nedan</span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>2</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://esp32s3.com/feathers3.html" target="_blank"
+                        rel="noopener noreferrer"><bdi>FeatherS3</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Tillverkare</span></span><span class="component-product"><a
+                        href="https://esp32s3.com/feathers3d.html" target="_blank"
+                        rel="noopener noreferrer"><bdi>FeatherS3[D]</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Tillverkare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="Övriga återförsäljare:7">
+                  <th scope="row" role="rowheader"><span
+                      class="component-name">USB2BEAR-kommunikationsadapter</span><span class="component-model"><bdi
+                        dir="ltr">Westwood Robotics · U2B</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>2</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://store.westwoodrobotics.io/product/usb2bear-ultra-fast-usb-to-rs485-communication-adapter-dongle/"
+                        target="_blank" rel="noopener noreferrer"><bdi>Westwood Robotics</bdi><span aria-hidden="true">
+                          ↗</span></a><span class="component-link-kind">Tillverkare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="RS Components:26">
+                  <th scope="row" role="rowheader"><span class="component-name">Kingston Canvas Go!
+                      Plus-microSD-kort</span><span class="component-model"><bdi dir="ltr">SDCG3/512GB · 512
+                        GB</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>1</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.kingston.com/en/memory/search/discontinuedmodels?partid=SDCG3%2F512GB"
+                        target="_blank" rel="noopener noreferrer"><bdi>Kingston</bdi><span aria-hidden="true">
+                          ↗</span></a><span class="component-link-kind">Tillverkarens arkiv</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details class="component-group">
+          <summary><span class="component-group-title">Sensorer &amp; drivkort</span><span
+              class="component-group-count"><bdi>4</bdi> poster</span></summary>
+          <div class="component-group-body">
+            <table class="component-table" role="table">
+              <caption class="component-sr-only">Sensorer &amp; drivkort</caption>
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">Komponent / modell</th>
+                  <th scope="col" role="columnheader">Antal</th>
+                  <th scope="col" role="columnheader">Produktlänk</th>
+                </tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row" data-component-source="Digikey:12">
+                  <th scope="row" role="rowheader"><span class="component-name">SparkFun 9DoF-IMU-kort</span><span
+                      class="component-model"><bdi dir="ltr">SEN-19895 · ISM330DHCX + MMC5983MA</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>2</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.sparkfun.com/sparkfun-9dof-imu-breakout-ism330dhcx-mmc5983ma-qwiic.html"
+                        target="_blank" rel="noopener noreferrer"><bdi>SparkFun</bdi><span aria-hidden="true">
+                          ↗</span></a><span class="component-link-kind">Tillverkare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="Digikey:11">
+                  <th scope="row" role="rowheader"><span class="component-name">SparkFun-temperatursensor</span><span
+                      class="component-model"><bdi dir="ltr">SEN-15805 · TMP117</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>2</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.sparkfun.com/sparkfun-high-precision-temperature-sensor-tmp117-qwiic.html"
+                        target="_blank" rel="noopener noreferrer"><bdi>SparkFun</bdi><span aria-hidden="true">
+                          ↗</span></a><span class="component-link-kind">Tillverkare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="Digikey:9">
+                  <th scope="row" role="rowheader"><span class="component-name">Honeywell-trycksensor med
+                      SPI</span><span class="component-model"><bdi dir="ltr">ABPDANV030PGSA3</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>3</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.digikey.se/en/products/detail/honeywell-sensing-and-productivity-solutions/ABPDANV030PGSA3/25327455"
+                        target="_blank" rel="noopener noreferrer"><bdi>DigiKey</bdi><span aria-hidden="true">
+                          ↗</span></a><span class="component-link-kind">Återförsäljare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="Svenska återförsäljare:6">
+                  <th scope="row" role="rowheader"><span class="component-name">Adafruit-drivkort för åtta
+                      solenoidkanaler</span><span class="component-model"><bdi dir="ltr">Adafruit 6318 · I²C /
+                        Qwiic</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>1</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.adafruit.com/product/6318" target="_blank"
+                        rel="noopener noreferrer"><bdi>Adafruit</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Tillverkare</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details class="component-group">
+          <summary><span class="component-group-title">Pneumatiska komponenter</span><span
+              class="component-group-count"><bdi>4</bdi> poster</span></summary>
+          <div class="component-group-body">
+            <table class="component-table" role="table">
+              <caption class="component-sr-only">Pneumatiska komponenter</caption>
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">Komponent / modell</th>
+                  <th scope="col" role="columnheader">Antal</th>
+                  <th scope="col" role="columnheader">Produktlänk</th>
+                </tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row" data-component-source="Digikey:10">
+                  <th scope="row" role="rowheader"><span class="component-name">12 V-vakuumpump</span><span
+                      class="component-model"><bdi dir="ltr">ROB-10398</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>1</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.sparkfun.com/vacuum-pump-12v.html" target="_blank"
+                        rel="noopener noreferrer"><bdi>SparkFun</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Leverantör</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="RS Components:9">
+                  <th scope="row" role="rowheader"><span class="component-name">SMC-magnetventil</span><span
+                      class="component-model"><bdi dir="ltr">VX210JZ1E · RS 232-8559</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>4</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://uk.rs-online.com/web/p/pneumatic-solenoid-valves/2328559" target="_blank"
+                        rel="noopener noreferrer"><bdi>RS</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Återförsäljare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="RS Components:5">
+                  <th scope="row" role="rowheader"><span class="component-name">Festo-tryckluftsbehållare</span><span
+                      class="component-model"><bdi dir="ltr">CRVZS-0.1 · 100 mL</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>1</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.festo.com/dk/en/a/160233" target="_blank"
+                        rel="noopener noreferrer"><bdi>Festo</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Tillverkare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="RS Components:6">
+                  <th scope="row" role="rowheader"><span class="component-name">SMC-backventil</span><span
+                      class="component-model"><bdi dir="ltr">AKB01B-01S · RS 234-4134</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>1</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://uk.rs-online.com/web/p/check-valves/2344134" target="_blank"
+                        rel="noopener noreferrer"><bdi>RS</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Återförsäljare</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details class="component-group">
+          <summary><span class="component-group-title">Slangar &amp; pneumatiska kopplingar</span><span
+              class="component-group-count"><bdi>7</bdi> poster</span></summary>
+          <div class="component-group-body">
+            <table class="component-table" role="table">
+              <caption class="component-sr-only">Slangar &amp; pneumatiska kopplingar</caption>
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">Komponent / modell</th>
+                  <th scope="col" role="columnheader">Antal</th>
+                  <th scope="col" role="columnheader">Produktlänk</th>
+                </tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row" data-component-source="RS Components:11">
+                  <th scope="row" role="rowheader"><span class="component-name">SMC-slang — 8 mm ytter- / 6 mm
+                      innerdiameter</span><span class="component-model"><bdi dir="ltr">TPH0806W-20 · RS
+                        233-7300</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>1</bdi><span class="component-unit">rulle à 20 m</span></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://uk.rs-online.com/web/p/hose-pipe-flexible-tubes/2337300" target="_blank"
+                        rel="noopener noreferrer"><bdi>RS</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Återförsäljare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="RS Components:12">
+                  <th scope="row" role="rowheader"><span class="component-name">SMC-polyuretanslang — 6 mm ytter- / 4 mm
+                      innerdiameter</span><span class="component-model"><bdi dir="ltr">10-TU0604W-20 · RS
+                        255-2337</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>1</bdi><span class="component-unit">rulle à 20 m</span></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://se.rs-online.com/web/p/luftslangar/2552337" target="_blank"
+                        rel="noopener noreferrer"><bdi>RS</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Återförsäljare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="RS Components:13">
+                  <th scope="row" role="rowheader"><span class="component-name">Silikonslang — 6 mm ytter- / 2 mm
+                      innerdiameter</span><span class="component-model"><bdi dir="ltr">RS PRO · RS 273-2516</bdi></span>
+                  </th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>1</bdi><span class="component-unit">rulle à 5 m</span></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://uk.rs-online.com/web/p/hose-pipe-flexible-tubes/2732516" target="_blank"
+                        rel="noopener noreferrer"><bdi>RS PRO</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Leverantör</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="RS Components:7">
+                  <th scope="row" role="rowheader"><span class="component-name">Rak adapter — G1/8 utvändig gänga till 6
+                      mm instick</span><span class="component-model"><bdi dir="ltr">RS PRO · RS 299-3819</bdi></span>
+                  </th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>5</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://uk.rs-online.com/web/p/pneumatic-fittings/2993819" target="_blank"
+                        rel="noopener noreferrer"><bdi>RS PRO</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Leverantör</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="RS Components:8">
+                  <th scope="row" role="rowheader"><span class="component-name">Rak adapter — G1/8 utvändig gänga till 8
+                      mm instick</span><span class="component-model"><bdi dir="ltr">RS PRO · RS 299-3831</bdi></span>
+                  </th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>5</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://uk.rs-online.com/web/p/pneumatic-fittings/2993831" target="_blank"
+                        rel="noopener noreferrer"><bdi>RS PRO</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Leverantör</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="RS Components:10">
+                  <th scope="row" role="rowheader"><span class="component-name">Vinklad slangkoppling — 6 mm
+                      slanginnerdiameter</span><span class="component-model"><bdi dir="ltr">RS PRO · RS
+                        795-461</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>10</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://uk.rs-online.com/web/p/hose-connectors/0795461" target="_blank"
+                        rel="noopener noreferrer"><bdi>RS PRO</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Leverantör</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="Övriga återförsäljare:8">
+                  <th scope="row" role="rowheader"><span class="component-name">EFUTURETIME-sortiment med pneumatiska
+                      kopplingar</span><span class="component-model"><bdi dir="ltr">B0DZ6FMQRV</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>1</bdi><span class="component-unit">sats</span></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.amazon.se/EFUTURETIME-kopplingsset-snabbkopplingar-T-anslutning-reduceringsanslutning/dp/B0DZ6FMQRV?th=1"
+                        target="_blank" rel="noopener noreferrer"><bdi>Amazon</bdi><span aria-hidden="true">
+                          ↗</span></a><span class="component-link-kind">Ursprunglig inköpslänk</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details class="component-group">
+          <summary><span class="component-group-title">Nätaggregat &amp; omvandlare</span><span
+              class="component-group-count"><bdi>4</bdi> poster</span></summary>
+          <div class="component-group-body">
+            <table class="component-table" role="table">
+              <caption class="component-sr-only">Nätaggregat &amp; omvandlare</caption>
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">Komponent / modell</th>
+                  <th scope="col" role="columnheader">Antal</th>
+                  <th scope="col" role="columnheader">Produktlänk</th>
+                </tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row" data-component-source="RS Components:21">
+                  <th scope="row" role="rowheader"><span class="component-name">MEAN WELL-bidirektionellt
+                      nätaggregat</span><span class="component-model"><bdi dir="ltr">BIC-2200-24 · RS
+                        534-609</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>1</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://uk.rs-online.com/web/p/switching-power-supplies/0534609" target="_blank"
+                        rel="noopener noreferrer"><bdi>RS</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Återförsäljare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="Dustin:8">
+                  <th scope="row" role="rowheader"><span class="component-name">Raspberry Pi 27 W
+                      USB-C-nätadapter</span><span class="component-model"><bdi dir="ltr">Raspberry Pi · EU</bdi></span>
+                  </th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>1</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.raspberrypi.com/products/27w-power-supply/" target="_blank"
+                        rel="noopener noreferrer"><bdi>Raspberry Pi</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Tillverkare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="Digikey:15">
+                  <th scope="row" role="rowheader"><span class="component-name">DC/DC-omvandlare, buck–boost</span><span
+                      class="component-model"><bdi dir="ltr">COM-18732 · 8–36 V → 12 V / 6 A</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>1</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.sparkfun.com/buck-boost-dc-dc-converter-8-36v-to-12v-6a.html" target="_blank"
+                        rel="noopener noreferrer"><bdi>SparkFun</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Leverantör</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="Övriga återförsäljare:9">
+                  <th scope="row" role="rowheader"><span class="component-name">Heemol-DC/DC-omvandlare</span><span
+                      class="component-model"><bdi dir="ltr">B0BCV6GRH5 · 12/24 V → 5 V / 5 A</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>1</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.amazon.se/-/en/Heemol-Converter-Module-Power-Supply/dp/B0BCV6GRH5"
+                        target="_blank" rel="noopener noreferrer"><bdi>Amazon</bdi><span aria-hidden="true">
+                          ↗</span></a><span class="component-link-kind">Ursprunglig inköpslänk</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details class="component-group">
+          <summary><span class="component-group-title">Kablar &amp; ledningar</span><span
+              class="component-group-count"><bdi>10</bdi> poster</span></summary>
+          <div class="component-group-body">
+            <table class="component-table" role="table">
+              <caption class="component-sr-only">Kablar &amp; ledningar</caption>
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">Komponent / modell</th>
+                  <th scope="col" role="columnheader">Antal</th>
+                  <th scope="col" role="columnheader">Produktlänk</th>
+                </tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row" data-component-source="RS Components:15">
+                  <th scope="row" role="rowheader"><span class="component-name">Röd 12 AWG-ledning</span><span
+                      class="component-model"><bdi dir="ltr">RS PRO · RS 208-1060</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>1</bdi><span class="component-unit">rulle à 30,5 m</span></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://uk.rs-online.com/web/p/hook-up-wire/2081060" target="_blank"
+                        rel="noopener noreferrer"><bdi>RS PRO</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Leverantör</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="RS Components:16">
+                  <th scope="row" role="rowheader"><span class="component-name">Svart 12 AWG-ledning</span><span
+                      class="component-model"><bdi dir="ltr">RS PRO · RS 208-1058</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>1</bdi><span class="component-unit">rulle à 30,5 m</span></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://uk.rs-online.com/web/p/hook-up-wire/2081058" target="_blank"
+                        rel="noopener noreferrer"><bdi>RS PRO</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Leverantör</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="RS Components:25">
+                  <th scope="row" role="rowheader"><span class="component-name">RND-kabel, USB-A till USB-C</span><span
+                      class="component-model"><bdi dir="ltr">765-00294 · 1 m</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>4</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://uk.rs-online.com/web/p/usb-cables/2834507" target="_blank"
+                        rel="noopener noreferrer"><bdi>RS</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Återförsäljare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="Digikey:5">
+                  <th scope="row" role="rowheader"><span class="component-name">Adafruit STEMMA QT /
+                      Qwiic-kabel</span><span class="component-model"><bdi dir="ltr">5385 · 400 mm</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>2</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.adafruit.com/product/5385" target="_blank"
+                        rel="noopener noreferrer"><bdi>Adafruit</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Tillverkare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="Digikey:6">
+                  <th scope="row" role="rowheader"><span class="component-name">SparkFun Qwiic-kabel</span><span
+                      class="component-model"><bdi dir="ltr">PRT-14427 · 100 mm</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>4</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.sparkfun.com/qwiic-cable-100mm.html" target="_blank"
+                        rel="noopener noreferrer"><bdi>SparkFun</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Tillverkare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="Digikey:7">
+                  <th scope="row" role="rowheader"><span class="component-name">SparkFun flexibel
+                      Qwiic-kabel</span><span class="component-model"><bdi dir="ltr">PRT-17258 · 200 mm</bdi></span>
+                  </th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>4</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.sparkfun.com/flexible-qwiic-cable-200mm.html" target="_blank"
+                        rel="noopener noreferrer"><bdi>SparkFun</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Tillverkare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="Digikey:8">
+                  <th scope="row" role="rowheader"><span class="component-name">SparkFun Qwiic-kabelsats</span><span
+                      class="component-model"><bdi dir="ltr">KIT-15081</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>1</bdi><span class="component-unit">sats</span></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.sparkfun.com/sparkfun-qwiic-cable-kit.html" target="_blank"
+                        rel="noopener noreferrer"><bdi>SparkFun</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Tillverkare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="Digikey:18">
+                  <th scope="row" role="rowheader"><span class="component-name">Bygelkablar — hane till hona</span><span
+                      class="component-model"><bdi dir="ltr">SparkFun PRT-12794 · 6 in</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>2</bdi><span class="component-unit">förpackningar à 20
+                      ledningar</span></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.sparkfun.com/jumper-wires-connected-6-m-f-20-pack.html" target="_blank"
+                        rel="noopener noreferrer"><bdi>SparkFun</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Tillverkare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="Digikey:19">
+                  <th scope="row" role="rowheader"><span class="component-name">Bygelkablar — hona till hona</span><span
+                      class="component-model"><bdi dir="ltr">SparkFun PRT-12796 · 6 in</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>2</bdi><span class="component-unit">förpackningar à 20
+                      ledningar</span></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.sparkfun.com/jumper-wires-connected-6-f-f-20-pack.html" target="_blank"
+                        rel="noopener noreferrer"><bdi>SparkFun</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Tillverkare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="Digikey:20">
+                  <th scope="row" role="rowheader"><span class="component-name">Bygelkablar — hane till hane</span><span
+                      class="component-model"><bdi dir="ltr">SparkFun PRT-12795 · 6 in</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>2</bdi><span class="component-unit">förpackningar à 20
+                      ledningar</span></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.sparkfun.com/jumper-wires-connected-6-m-m-20-pack.html" target="_blank"
+                        rel="noopener noreferrer"><bdi>SparkFun</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Tillverkare</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details class="component-group">
+          <summary><span class="component-group-title">Elektriska kontakter &amp; adaptrar</span><span
+              class="component-group-count"><bdi>12</bdi> poster</span></summary>
+          <div class="component-group-body">
+            <table class="component-table" role="table">
+              <caption class="component-sr-only">Elektriska kontakter &amp; adaptrar</caption>
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">Komponent / modell</th>
+                  <th scope="col" role="columnheader">Antal</th>
+                  <th scope="col" role="columnheader">Produktlänk</th>
+                </tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row" data-component-source="RS Components:14">
+                  <th scope="row" role="rowheader"><span class="component-name">XT30-strömkontakt</span><span
+                      class="component-model"><bdi dir="ltr">XT30</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>10</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.amazon.se/-/en/RUNCCI-YUN-Upgrade-Female-Connectors-Battery/dp/B07PC1YKVW"
+                        target="_blank" rel="noopener noreferrer"><bdi>Amazon</bdi><span aria-hidden="true">
+                          ↗</span></a><span class="component-link-kind">Återförsäljare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="RS Components:22">
+                  <th scope="row" role="rowheader"><span class="component-name">XT60-strömkontakt</span><span
+                      class="component-model"><bdi dir="ltr">RS 180-5366</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>10</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://uk.rs-online.com/web/p/compact-power-connectors/1805366" target="_blank"
+                        rel="noopener noreferrer"><bdi>RS</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Återförsäljare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="Övriga återförsäljare:10">
+                  <th scope="row" role="rowheader"><span class="component-name">RUNCCI-YUN XT30-kontaktsats</span><span
+                      class="component-model"><bdi dir="ltr">B07PC1YKVW</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>1</bdi><span class="component-unit">sats</span></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.amazon.se/-/en/RUNCCI-YUN-Upgrade-Female-Connectors-Battery/dp/B07PC1YKVW"
+                        target="_blank" rel="noopener noreferrer"><bdi>Amazon</bdi><span aria-hidden="true">
+                          ↗</span></a><span class="component-link-kind">Ursprunglig inköpslänk</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="RS Components:17">
+                  <th scope="row" role="rowheader"><span class="component-name">Molex PicoBlade-kontakthus, 6
+                      poler</span><span class="component-model"><bdi dir="ltr">51021-0600</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>5</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.molex.com/en-us/products/part-detail/510210600" target="_blank"
+                        rel="noopener noreferrer"><bdi>Molex</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Tillverkare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="RS Components:18">
+                  <th scope="row" role="rowheader"><span class="component-name">Molex PicoBlade-presskontakt,
+                      hona</span><span class="component-model"><bdi dir="ltr">50079-8000</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>100</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.molex.com/en-us/products/part-detail/500798000" target="_blank"
+                        rel="noopener noreferrer"><bdi>Molex</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Tillverkare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="RS Components:19">
+                  <th scope="row" role="rowheader"><span class="component-name">Molex Mini-SPOX-kontakthus, 4
+                      poler</span><span class="component-model"><bdi dir="ltr">50-37-5043</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>10</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.molex.com/en-us/products/part-detail/50375043" target="_blank"
+                        rel="noopener noreferrer"><bdi>Molex</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Tillverkare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="RS Components:20">
+                  <th scope="row" role="rowheader"><span class="component-name">Molex Mini-SPOX-presskontakt,
+                      hona</span><span class="component-model"><bdi dir="ltr">08-70-1040</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>100</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.molex.com/en-us/products/part-detail/8701040" target="_blank"
+                        rel="noopener noreferrer"><bdi>Molex</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Tillverkare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="RS Components:23">
+                  <th scope="row" role="rowheader"><span class="component-name">Isolerad ringkabelsko —
+                      ställdonskablar</span><span class="component-model"><bdi dir="ltr">TE Connectivity ·
+                        152872</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>10</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.te.com/en/product-152872.html" target="_blank"
+                        rel="noopener noreferrer"><bdi>TE Connectivity</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Tillverkare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="RS Components:24">
+                  <th scope="row" role="rowheader"><span class="component-name">Isolerad ringkabelsko —
+                      DC/DC-omvandlare</span><span class="component-model"><bdi dir="ltr">MECATRACTION ·
+                        C100NA1-4</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>100</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://uk.rs-online.com/web/p/ring-terminals/2006942" target="_blank"
+                        rel="noopener noreferrer"><bdi>RS</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Återförsäljare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="Digikey:16">
+                  <th scope="row" role="rowheader"><span class="component-name">Würth-kretskortskontakt, hona, 5
+                      poler</span><span class="component-model"><bdi dir="ltr">61300511821</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>4</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.digikey.se/en/products/detail/w%C3%BCrth-elektronik/61300511821/16608594"
+                        target="_blank" rel="noopener noreferrer"><bdi>DigiKey</bdi><span aria-hidden="true">
+                          ↗</span></a><span class="component-link-kind">Återförsäljare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="Digikey:17">
+                  <th scope="row" role="rowheader"><span class="component-name">Sullins-kretskortskontakt, hane, 5
+                      poler</span><span class="component-model"><bdi dir="ltr">PBC05SBAN</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>4</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.digikey.se/sv/products/detail/sullins-connector-solutions/PBC05SBAN/860345"
+                        target="_blank" rel="noopener noreferrer"><bdi>DigiKey</bdi><span aria-hidden="true">
+                          ↗</span></a><span class="component-link-kind">Återförsäljare</span></span></td>
+                </tr>
+                <tr role="row" data-component-source="Digikey:14">
+                  <th scope="row" role="rowheader"><span class="component-name">SparkFun Qwiic-adapter</span><span
+                      class="component-model"><bdi dir="ltr">DEV-14495</bdi></span></th>
+                  <td class="component-quantity" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Antal</span><bdi>5</bdi></td>
+                  <td class="component-links" role="cell"><span class="component-mobile-label"
+                      aria-hidden="true">Produktlänk</span><span class="component-product"><a
+                        href="https://www.sparkfun.com/sparkfun-qwiic-adapter.html" target="_blank"
+                        rel="noopener noreferrer"><bdi>SparkFun</bdi><span aria-hidden="true"> ↗</span></a><span
+                        class="component-link-kind">Tillverkare</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+      <aside class="component-inventory-notes" aria-labelledby="component-notes-title">
+        <h3 id="component-notes-title">Anmärkningar om förteckningen</h3>
+        <ul>
+          <li>FeatherS3: inköpslistan anger att FeatherS3 ersatts med FeatherS3[D]. Antalet är två kort totalt; den
+            monterade revisionen är ännu inte bekräftad.</li>
+        </ul>
+      </aside>
+    </section>
+    <section id="results">
+      <h2>Testning, resultat och begränsningar</h2>
+      <p>Examensarbetet dokumenterar utvärdering av delsystem och delar av den integrerade plattformen. I det officiella
+        sammandraget redovisas bland annat följande resultat:</p>
+      <div class="results-grid">
+        <article class="information-card">
+          <h3>Digital kommunikation</h3>
+          <p>Stabil dataöverföring via ROS–TCP vid validering av delsystem.</p>
+        </article>
+        <article class="information-card">
+          <h3>Tryckreglering</h3>
+          <p>Tryckföljning med återkopplad reglering, lämplig för pneumatiska bänkförsök.</p>
+        </article>
+        <article class="information-card">
+          <h3>Säkerhetsfunktioner</h3>
+          <p>Tester av nödstopp och lufttömning.</p>
+        </article>
+        <article class="information-card">
+          <h3>Följning och rörelsebegränsning</h3>
+          <p>Projektdemonstrationen visar hur bandet för relativ rörelse kan justeras från 0° till ungefär ±38°.</p>
+        </article>
+      </div>
+      <p class="results-note">Detta är en forskningsprototyp. Fortsatt biomekanisk karakterisering, utvärdering av
+        styvhet och heltäckande validering på systemnivå återstår som utvecklingsområden. Examensarbetet beskriver
+        försöksuppställningen och begränsningarna.</p>
+      <a href="https://hdl.handle.net/20.500.12380/311285" target="_blank" rel="noopener noreferrer" hreflang="en">Läs
+        examensarbetet hos Chalmers</a>
+    </section>
 
-                <div class="interactive-model-shell">
-
-                    <div class="model-intro" id="model-intro">
-<img src="../../assets/images/projects/robotic-phantom-knee-overview.png" alt="Den robotbaserade knäfantomens mekaniska konstruktion" loading="lazy" decoding="async" width="2098" height="1248"><div class="model-intro-copy">
-<p id="model-message" role="status">Bilden finns alltid tillgänglig. För att utforska enskilda delar behövs JavaScript och stöd för 3D-grafik.</p>
-<div class="action-links">
-<button class="button secondary" type="button" id="retry-model" hidden>Försök igen</button><a href="../../assets/images/projects/robotic-phantom-knee-overview.png" target="_blank" rel="noopener noreferrer">Visa större bild</a>
-</div>
-</div>
-</div>
-<div class="model-toolbar" role="group" aria-label="Kontroller för 3D-modellen" hidden="">
-
-                        <label class="part-select-label" for="model-part-select">Välj en komponent<select id="model-part-select"><option value="">Välj en komponent</option></select></label><button class="model-tool is-active" type="button" data-transform-mode="select" aria-pressed="true">
-                            Markera
-                        </button>
-
-                        <button class="model-tool" type="button" data-transform-mode="translate" aria-pressed="false">
-                            Flytta
-                        </button>
-
-                        <button class="model-tool" type="button" data-transform-mode="rotate" aria-pressed="false">
-                            Rotera
-                        </button>
-
-                        <button class="model-tool" type="button" data-model-action="explode">
-                            Sprängvy
-                        </button>
-
-                        <button class="model-tool" type="button" data-model-action="hide" disabled>
-                            Dölj delen
-                        </button>
-
-                        <button class="model-tool" type="button" data-model-action="show-all">
-                            Visa alla
-                        </button>
-
-                        <button class="model-tool" type="button" data-model-action="reset">
-                            Återställ
-                        </button>
-
-                        <span class="selected-part-name" id="selected-part-name" aria-live="polite">
-                            Ingen del vald
-                        </span>
-
-                    </div>
-
-                    <div class="interactive-model" id="interactive-model" aria-label="Interaktiv 3D-modell av Robotic Phantom Knee" hidden="">
-
-                        <div class="model-interaction-hint" id="model-interaction-hint" aria-hidden="true">
-
-                            <img class="model-controls-prompt" src="../../assets/images/model-viewer-hand-prompt.svg" alt="" loading="lazy" decoding="async">
-
-                        </div>
-
-                    </div>
-
-                    <div class="model-loading" id="model-loading" role="status" hidden="">
-                        Laddar 3D-modellen…
-                    </div>
-
-                </div>
-
-                <figcaption class="image-caption">
-                    Klicka på en komponent för att markera den. Använd Flytta eller Rotera för att ändra den valda delens läge, eller Sprängvy för att undersöka hela konstruktionen.
-                </figcaption>
-
-            </figure>
-        <p class="model-keyboard-help" id="model-keyboard-help">Tangentbord: fokusera modellen med Tab eller klicka i den. Använd piltangenterna för att panorera, + eller − för att zooma och 0 för att återställa. Välj enskilda delar i komponentlistan.</p></section>
-
-        <section id="publication"><h2>Läs hela examensarbetet</h2>
-<p>Masterexamensarbetet i Chalmers publikationsdatabas beskriver konstruktion, implementering, experimentella metoder, resultat och begränsningar. Det publicerades 2026 inom masterprogrammet Biomedical Engineering.</p>
-<a class="button secondary" href="https://hdl.handle.net/20.500.12380/311285" target="_blank" rel="noopener noreferrer" hreflang="en">Läs examensarbetet hos Chalmers</a></section><section class="project-cta"><div class="project-cta-copy">
-<h2>Prata med mig om projektet</h2>
-<p>Jag är intresserad av samtal om medicinsk robotik, digitala tvillingar, systemintegration och forskningsmöjligheter.</p>
-<div class="project-cta-actions">
-<a class="button" href="mailto:wajih.habrah@hotmail.com">Kontakta mig</a><a class="button secondary" href="../../assets/documents/wajih-habrah-cv-sv.pdf" target="_blank" rel="noopener noreferrer" hreflang="sv">Visa CV (PDF)</a>
-</div>
-</div></section></main><footer><div>© 2026 Wajih Habrah</div>
-<div class="footer-links">
+    <section id="publication">
+      <h2>Läs hela examensarbetet</h2>
+      <p>Masterexamensarbetet i Chalmers publikationsdatabas beskriver konstruktion, implementering, experimentella
+        metoder, resultat och begränsningar. Det publicerades 2026 inom masterprogrammet Biomedical Engineering.</p>
+      <a class="button secondary" href="https://hdl.handle.net/20.500.12380/311285" target="_blank"
+        rel="noopener noreferrer" hreflang="en">Läs examensarbetet hos Chalmers</a>
+    </section>
+    <section class="project-cta">
+      <div class="project-cta-copy">
+        <h2>Prata med mig om projektet</h2>
+        <p>Jag är intresserad av samtal om medicinsk robotik, digitala tvillingar, systemintegration och
+          forskningsmöjligheter.</p>
+        <div class="project-cta-actions">
+          <a class="button" href="mailto:wajih.habrah@hotmail.com">Kontakta mig</a><a class="button secondary"
+            href="../../assets/documents/wajih-habrah-cv-sv.pdf" target="_blank" rel="noopener noreferrer"
+            hreflang="sv">Visa CV (PDF)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div>© 2026 Wajih Habrah</div>
+    <div class="footer-links">
       <a href="../index.html">Startsida</a>
       <a href="mailto:wajih.habrah@hotmail.com">E-post</a>
       <a href="https://github.com/WajihHabrah" target="_blank" rel="noopener noreferrer" lang="en">GitHub</a>
-      <a href="https://www.linkedin.com/in/wajih-habrah-38103367/" target="_blank" rel="noopener noreferrer" lang="en">LinkedIn</a>
-    </div></footer>
+      <a href="https://www.linkedin.com/in/wajih-habrah-38103367/" target="_blank" rel="noopener noreferrer"
+        lang="en">LinkedIn</a>
+    </div>
+  </footer>
 </body>
 
 </html>

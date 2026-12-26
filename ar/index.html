@@ -124,41 +124,36 @@
                         </ul>
 </header>
       <main id="main-content">
-            <section id="projects">
-                  <h2>أعمال هندسية مختارة</h2>
-                  <p class="section-intro">كيف اختبرتُ نموذج الركبة الروبوتية وساهمتُ في توحيد خطوات فحص الأجهزة الطبية في المستشفى.
-                  </p>
-                  <div class="projects">
-                        <article class="card work-card"><img class="card-image"
-                                    src="../assets/images/projects/robotic-phantom-knee-overview.png" width="2098"
-                                    height="1248" alt="نموذج الركبة الروبوتية المحاكية" loading="lazy" decoding="async">
-                              <p class="work-kind">رسالة ماجستير · 2026</p>
-                              <h3>الركبة الروبوتية المحاكية والتوأم الرقمي</h3>
-                              <p>ربطتُ مشغّلات الركبة ومستشعراتها ببيئة Unity عبر ROS 2. وأظهرت اختبارات الأنظمة
-                                    الفرعية استقرار تدفّق البيانات عبر ROS–TCP وقدرة النظام الهوائي على تتبّع
-                                    الضغط المطلوب.</p>
-                              <p class="technologies">الروبوتات الطبية · ROS 2 · Unity</p>
-                              <div class="action-links card-actions">
-                                    <a href="projects/robotic-phantom-knee-digital-twin-ar.html">استكشف المشروع<svg class="icon directional" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="explore-model" href="projects/robotic-phantom-knee-digital-twin-ar.html#interactive-explorer"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>جرّب النموذج</a><a
-                                          href="projects/robotic-phantom-knee-digital-twin-ar.html#demonstration"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z"/></svg>شاهد
-                                          العرض</a>
-                              </div>
-                        </article>
-                        <article class="card work-card"><img class="card-image"
-                                    srcset="../assets/images/projects/clinical-engineering-hospital-technology.webp" src="../assets/images/projects/clinical-engineering-hospital-technology.jpg"
-                                    alt="مستشفى Södersjukhuset في ستوكهولم" loading="lazy" decoding="async" width="1200"
-                                    height="700">
-                              <p class="work-kind">خبرة مهنية · ستوكهولم</p>
-                              <h3>الهندسة الطبية السريرية لدى Södersjukhuset</h3>
-                              <p>أعددتُ تعليمات مصوّرة تشرح خطوة بخطوة إجراءً من إجراءات الصيانة الوقائية لأجهزة
-                                    الأشعة القوسية المتنقلة من Ziehm. ساعدت التعليمات الفنيين على توحيد خطوات
-                                    الفحص وتوثيق العمل بوضوح أكبر.</p>
-                              <p class="technologies">الأجهزة الطبية · الصيانة · التوثيق</p>
-                              <div class="action-links card-actions"><a
-                                          href="projects/clinical-engineering-hospital-technology-ar.html">استعرض
-                                          الخبرة<svg class="icon directional" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
-                        </article>
+            <section id="projects" aria-labelledby="work-heading">
+              <h2 id="work-heading">نماذج من أعمالي</h2>
+              <div class="work-grid">
+                <article class="card work-card thesis-work" aria-labelledby="thesis-title">
+                  <img class="card-image" src="../assets/images/projects/robotic-phantom-knee-overview.png" width="2098" height="1248" alt="نموذج الركبة الروبوتية المحاكية" loading="lazy" decoding="async">
+                  <p class="work-kind"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5L2 9Zm4 2v5c3 3 9 3 12 0v-5m4-2v7"/></svg>رسالة ماجستير</p>
+                  <h3 id="thesis-title">الركبة الروبوتية المحاكية وتوأمها الرقمي</h3>
+                  <p class="work-place">جامعة تشالمرز · 2026</p>
+                  <p class="work-summary">طوّرتُ نموذجًا لركبة روبوتية وربطتُه بتوأم رقمي في <bdi>Unity</bdi>.<span class="work-detail"> أظهرت اختبارات الأنظمة الفرعية استقرار تدفّق البيانات عبر <bdi>ROS–TCP</bdi> وقدرة النظام الهوائي على تتبّع الضغط المطلوب.</span></p>
+                  <p class="technologies">الروبوتات الطبية · ROS 2 · Unity</p>
+                  <div class="action-links card-actions">
+                    <a href="projects/robotic-phantom-knee-digital-twin-ar.html">عرض المشروع<svg class="icon directional" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+                    <a class="explore-model" href="projects/robotic-phantom-knee-digital-twin-ar.html#interactive-explorer"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>جرّب النموذج</a>
+                    <a href="projects/robotic-phantom-knee-digital-twin-ar.html#demonstration"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Zm-13-4 7 4-7 4z"/></svg>شاهد العرض</a>
                   </div>
+                </article>
+                <article class="card work-card clinical-work" aria-labelledby="clinical-title">
+                  <img class="card-image" srcset="../assets/images/projects/clinical-engineering-hospital-technology.webp" src="../assets/images/projects/clinical-engineering-hospital-technology.jpg" alt="مستشفى Södersjukhuset في ستوكهولم" loading="lazy" decoding="async" width="1200" height="700">
+                  <p class="work-kind"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M5 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm-2 5c5 2 13 2 18 0m-9 1v2"/></svg>خبرة مهنية</p>
+                  <h3 id="clinical-title">الهندسة السريرية في مستشفى <bdi>Södersjukhuset</bdi></h3>
+                  <p class="work-place">ستوكهولم · منذ 2018</p>
+                  <p class="work-summary">أتولّى صيانة الأجهزة الطبية في العناية المركّزة وغرف العمليات.<span class="work-detail"> وأعددتُ دليلًا مصوّرًا يساعد الفنيين على توحيد خطوات فحص أجهزة الأشعة المتنقلة ذات الذراع <bdi>C</bdi> من <bdi>Ziehm</bdi>.</span></p>
+                  <p class="technologies">الأجهزة الطبية · الصيانة · التوثيق</p>
+                  <div class="action-links card-actions">
+                    <a href="projects/clinical-engineering-hospital-technology-ar.html">دوري المهني<svg class="icon directional" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+                    <a href="projects/clinical-engineering-hospital-technology-ar.html#c-arm-maintenance"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Zm0 0v6h6M8 13h8m-8 4h6"/></svg>دراسة الحالة</a>
+                    <a href="projects/clinical-engineering-hospital-technology-ar.html#technical-training"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a6 6 0 1 0 0-12 6 6 0 1 0 0 12Zm-4-1-1 8 5-3 5 3-1-8"/></svg>التدريب</a>
+                  </div>
+                </article>
+              </div>
             </section>
             <section id="experience">
                   <h2>الخبرة المهنية</h2>

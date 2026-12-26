@@ -11,16 +11,16 @@ const isSwedish = document.documentElement.lang.toLowerCase().startsWith("sv");
 if (modelHost && modelIntro && modelMessage) {
   const text = isArabic ? {
     loading: "جارٍ تحميل النموذج ثلاثي الأبعاد…",
-    unavailable: "العرض التفاعلي غير متاح في هذا المتصفح. يمكنك استعراض الصورة أو مشاهدة العرض العملي أعلاه.",
-    failed: "تعذّر تحميل العرض التفاعلي. يمكنك إعادة المحاولة أو استعراض الصورة والعرض العملي.",
+    unavailable: "لا يدعم هذا المتصفّح عرض النموذج ثلاثي الأبعاد. يمكنك تكبير الصورة أو مشاهدة العرض العملي أعلاه.",
+    failed: "تعذّر تحميل النموذج ثلاثي الأبعاد. يمكنك إعادة المحاولة أو تكبير الصورة أو مشاهدة العرض العملي.",
   } : isSwedish ? {
     loading: "Laddar 3D-modellen…",
-    unavailable: "Den interaktiva visningen är inte tillgänglig i den här webbläsaren. Du kan utforska bilden eller se demonstrationen ovan.",
-    failed: "Det gick inte att ladda den interaktiva visningen. Försök igen eller använd bilden och projektdemonstrationen.",
+    unavailable: "Webbläsaren kan inte visa 3D-modellen. Du kan förstora bilden eller se demonstrationen ovan.",
+    failed: "Det gick inte att ladda 3D-modellen. Försök igen, förstora bilden eller se demonstrationen.",
   } : {
-    loading: "Loading 3D model…",
-    unavailable: "The interactive view is unavailable in this browser. You can explore the image or watch the demonstration above.",
-    failed: "The interactive view could not be loaded. Try again, or use the image and project demonstration.",
+    loading: "Loading the 3D model…",
+    unavailable: "This browser cannot display the 3D model. You can enlarge the image or watch the demonstration above.",
+    failed: "The 3D model could not be loaded. Try again, enlarge the image or watch the demonstration.",
   };
   // On phones, show the model before its taller, wrapping toolbar.
   const stage = modelHost.closest(".model-stage");

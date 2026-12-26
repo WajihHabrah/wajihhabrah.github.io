@@ -1,4 +1,4 @@
-import { describePart } from "./part-descriptions.js";
+import { describePart, partLabel } from "./part-descriptions.js";
 import * as THREE from "three";
 
 import { OrbitControls } from
@@ -27,10 +27,10 @@ const viewerText = interfaceLanguage === "ar"
             "تعذّر تحميل النموذج ثلاثي الأبعاد.",
         explode: "تفكيك",
         assemble: "تجميع",
-        noPart: "لم يتم تحديد أي جزء",
+        noPart: "لم يُحدَّد أي جزء",
         unnamedPart: "مكوّن بلا اسم",
         canvasLabel: "النموذج التفاعلي للركبة الروبوتية",
-        selected: (name) => `المحدّد: ${name}`
+        selected: (name) => `الجزء المحدّد: ${name}`
     }
     : interfaceLanguage === "sv"
     ? {
@@ -41,12 +41,12 @@ const viewerText = interfaceLanguage === "ar"
         assemble: "Sätt ihop",
         noPart: "Ingen del vald",
         unnamedPart: "Namnlös komponent",
-        canvasLabel: "Interaktiv modell av den robotbaserade knäfantomen",
+        canvasLabel: "Interaktiv 3D-modell av robotknät",
         selected: (name) => `Vald: ${name}`
     }
     : {
         loading: (percentage) =>
-            `Loading 3D model… ${percentage}%`,
+            `Loading the 3D model… ${percentage}%`,
         loadError:
             "The 3D model could not be loaded.",
         explode: "Explode",
@@ -1165,8 +1165,7 @@ function updatePartAnimation(time) {
 }
 
 function getPartName(part) {
-    return (partNames.get(part) || part.name || "")
-        .replaceAll("_", " ").trim() || viewerText.unnamedPart;
+    return partLabel(partNames.get(part) || part.name, interfaceLanguage) || viewerText.unnamedPart;
 }
 
 function setSelectedPart(part) {
@@ -1376,47 +1375,47 @@ function createModelGuide({ container, toolbar, handSource, language, onOpen }) 
     const translations = {
         en: {
             help: "Guide", title: "Interaction guide", close: "Close interaction guide", topic: "What would you like to do?",
-            keyboard: "Keyboard: focus the model with Tab. Arrows pan, + / − zoom, and 0 resets.",
+            keyboard: "Use Tab to focus the model. Pan with the arrow keys, zoom with + or − and press 0 to reset.",
             topics: {
-                orbit: { label: "Rotate the view", status: "Drag to look around", gesture: "Drag", desktop: "Hold the left mouse button and drag over the model. This rotates your view, while the components stay in place.", touch: "Drag over the model with one finger to look around. The components stay in place." },
-                zoom: { label: "Zoom in or out", status: "Zoom to inspect the details", gesture: "Zoom", desktop: "Scroll the mouse wheel over the model. You can also focus the model and press + or −.", touch: "Spread two fingers to zoom in, or pinch them together to zoom out." },
-                pan: { label: "Pan the view", status: "Pan to reposition the view", gesture: "Pan", desktop: "Hold the right mouse button and drag, or focus the model and use the arrow keys. This shifts the view sideways or vertically.", touch: "Drag with two fingers together to shift the view sideways or vertically." },
-                select: { label: "Select a component", status: "Select a complete component", gesture: "Select", desktop: "Click a component or choose it from the component list above. The outline includes all of its material pieces. Click empty space to clear the selection.", touch: "Tap a component or choose it from the list above. All of its material pieces are selected together. Tap empty space to clear the selection." },
-                move: { label: "Move a component", status: "Drag a coloured arrow to move the part", gesture: "Move", desktop: "Select a component, choose Move, then drag a coloured arrow to move along that axis. Drag a small square handle to move in a plane.", touch: "Select a component, choose Move, then drag a coloured arrow along its axis. The entire component moves together." },
-                rotate: { label: "Rotate a component", status: "Drag a coloured ring to rotate the part", gesture: "Rotate", desktop: "Select a component, choose Rotate, then drag a coloured ring. This rotates the complete component rather than the camera view.", touch: "Select a component, choose Rotate, then drag a coloured ring to turn the complete component." },
-                explode: { label: "Explode or reassemble", status: "Explore the separated components", gesture: "Separate", desktop: "Choose Explode to spread the components apart while keeping each component's materials together. Choose Assemble to bring them back, or Reset to restore the full starting state.", touch: "Tap Explode to separate the complete components. Tap Assemble to bring them back, or Reset to restore the full starting state." },
-                visibility: { label: "Hide or show components", status: "Hide a part to see behind it", gesture: "Hide / show", desktop: "Select a component and choose Hide Part to reveal what is behind it. Show All restores every hidden component. Choosing a hidden component in the list also reveals it.", touch: "Select a component and tap Hide Part. Tap Show All to restore hidden components, or choose a hidden component from the list to reveal it." },
-                reset: { label: "Reset the model", status: "Reset restores the assembly and view", gesture: "Reset", desktop: "Choose Reset to restore all component positions, rotations and visibility, and the original camera view. You can also focus the model and press 0.", touch: "Tap Reset to restore all component positions, rotations and visibility, and the original camera view." }
+                orbit: { label: "Rotate the view", status: "Drag to view the model from another angle", gesture: "Drag", desktop: "Hold down the left mouse button and drag across the model to view it from another angle. The parts stay in place.", touch: "Drag with one finger to view the model from another angle. The parts stay in place." },
+                zoom: { label: "Zoom in or out", status: "Zoom in to examine the details", gesture: "Zoom", desktop: "Scroll the mouse wheel over the model. You can also press Tab to focus the model, then use + or −.", touch: "Spread two fingers apart to zoom in or pinch them together to zoom out." },
+                pan: { label: "Pan the view", status: "Move the view up, down or sideways", gesture: "Pan", desktop: "Hold down the right mouse button and drag. You can also press Tab to focus the model and use the arrow keys.", touch: "Drag two fingers together across the screen to move the view up, down or sideways." },
+                select: { label: "Select a part", status: "Choose a part to see what it does", gesture: "Select", desktop: "Click a part or choose it from the list. The outline shows the whole part. Click an empty area to clear the selection.", touch: "Tap a part or choose it from the list. Tap an empty area to clear the selection." },
+                move: { label: "Move a part", status: "Drag a coloured arrow to move the part", gesture: "Move", desktop: "Select a part and choose Move. Drag an arrow to move along one axis or a small square to move along two axes. Use the axis buttons for small adjustments.", touch: "Select a part, tap Move and drag a coloured arrow. Use the axis buttons for small adjustments." },
+                rotate: { label: "Rotate a part", status: "Drag a coloured ring to rotate the part", gesture: "Rotate", desktop: "Select a part and choose Rotate. Drag a coloured ring to turn the part about that axis or use the axis buttons to turn it in 5° steps.", touch: "Select a part, tap Rotate and drag a coloured ring. The axis buttons turn the part in 5° steps." },
+                explode: { label: "Separate or reassemble the parts", status: "Inspect the parts in the exploded view", gesture: "Explode", desktop: "Choose Explode to separate the parts and Assemble to bring them back together. Reset also restores the original view.", touch: "Tap Explode to separate the parts. Tap Assemble to bring them back together or Reset to restore the original view." },
+                visibility: { label: "Hide or show parts", status: "Hide a part to see behind it", gesture: "Hide or show", desktop: "Select a part and choose Hide Part. Choose Show All to reveal every hidden part or select one from the list to show just that part again.", touch: "Select a part and tap Hide Part. Tap Show All to reveal all hidden parts or select a hidden part from the list to reveal it." },
+                reset: { label: "Reset the model", status: "Restore the assembly and the original view", gesture: "Reset", desktop: "Choose Reset to show all parts, restore their original positions and orientations, and return to the initial view. You can also focus the model and press 0.", touch: "Tap Reset to show all parts in their original positions and orientations and return to the initial view." }
             }
         },
         sv: {
             help: "Hjälp", title: "Guide till 3D-visningen", close: "Stäng guiden", topic: "Vad vill du göra?",
-            keyboard: "Tangentbord: fokusera modellen med Tab. Piltangenter panorerar, + / − zoomar och 0 återställer.",
+            keyboard: "Gå till modellen med tabbtangenten. Panorera med piltangenterna, zooma med + eller − och återställ med 0.",
             topics: {
-                orbit: { label: "Rotera vyn", status: "Dra för att se modellen från olika håll", gesture: "Dra", desktop: "Håll ned vänster musknapp och dra över modellen. Vyn roteras medan komponenterna ligger kvar på sina platser.", touch: "Dra med ett finger över modellen för att se den från olika håll. Komponenterna ligger kvar på sina platser." },
-                zoom: { label: "Zooma in eller ut", status: "Zooma för att granska detaljer", gesture: "Zooma", desktop: "Rulla mushjulet över modellen. Du kan också fokusera modellen och trycka på + eller −.", touch: "För två fingrar isär för att zooma in, eller nyp ihop dem för att zooma ut." },
-                pan: { label: "Panorera vyn", status: "Panorera för att flytta vyn", gesture: "Panorera", desktop: "Håll ned höger musknapp och dra, eller fokusera modellen och använd piltangenterna. Vyn flyttas i sidled eller höjdled.", touch: "Dra med två fingrar tillsammans för att flytta vyn i sidled eller höjdled." },
-                select: { label: "Välj en komponent", status: "Välj en hel komponent", gesture: "Välj", desktop: "Klicka på en komponent eller välj den i listan ovan. Markeringen omfattar alla dess materialdelar. Klicka på en tom yta för att avmarkera.", touch: "Tryck på en komponent eller välj den i listan ovan. Alla dess materialdelar markeras tillsammans. Tryck på en tom yta för att avmarkera." },
-                move: { label: "Flytta en komponent", status: "Dra en färgad pil för att flytta delen", gesture: "Flytta", desktop: "Välj en komponent, välj Flytta och dra sedan en färgad pil längs dess axel. Dra ett litet fyrkantigt handtag för att flytta i ett plan.", touch: "Välj en komponent, välj Flytta och dra sedan en färgad pil längs dess axel. Hela komponenten flyttas tillsammans." },
-                rotate: { label: "Rotera en komponent", status: "Dra en färgad ring för att rotera delen", gesture: "Rotera", desktop: "Välj en komponent, välj Rotera och dra sedan en färgad ring. Då roteras hela komponenten i stället för kameravyn.", touch: "Välj en komponent, välj Rotera och dra sedan en färgad ring för att vrida hela komponenten." },
-                explode: { label: "Visa sprängvy eller sätt ihop", status: "Utforska de separerade komponenterna", gesture: "Separera", desktop: "Välj Sprängvy för att separera komponenterna medan varje komponents materialdelar hålls ihop. Välj Sätt ihop för att föra tillbaka dem, eller Återställ för att återgå till ursprungsläget.", touch: "Tryck på Sprängvy för att separera de hela komponenterna. Tryck på Sätt ihop för att föra tillbaka dem, eller Återställ för att återgå till ursprungsläget." },
-                visibility: { label: "Dölj eller visa komponenter", status: "Dölj en del för att se bakom den", gesture: "Dölj / visa", desktop: "Välj en komponent och sedan Dölj delen för att se bakom den. Visa alla återställer alla dolda komponenter. En dold komponent visas också om du väljer den i listan.", touch: "Välj en komponent och tryck på Dölj delen. Tryck på Visa alla för att visa dolda komponenter, eller välj en dold komponent i listan." },
-                reset: { label: "Återställ modellen", status: "Återställ konstruktionen och vyn", gesture: "Återställ", desktop: "Välj Återställ för att återställa alla komponenters position, rotation och synlighet samt kamerans ursprungliga vy. Du kan också fokusera modellen och trycka på 0.", touch: "Tryck på Återställ för att återställa alla komponenters position, rotation och synlighet samt kamerans ursprungliga vy." }
+                orbit: { label: "Rotera vyn", status: "Dra för att se modellen från olika håll", gesture: "Dra", desktop: "Håll ned vänster musknapp och dra över modellen för att ändra betraktningsvinkeln. Delarna ligger kvar på sina platser.", touch: "Dra med ett finger över modellen för att se den från olika håll. Delarna ligger kvar på sina platser." },
+                zoom: { label: "Zooma in eller ut", status: "Zooma in för att se detaljer", gesture: "Zooma", desktop: "Placera pekaren över modellen och rulla på mushjulet. Du kan också gå till modellen med tabbtangenten och trycka på + eller −.", touch: "För isär två fingrar för att zooma in eller nyp ihop dem för att zooma ut." },
+                pan: { label: "Panorera", status: "Flytta vyn i sidled eller höjdled", gesture: "Panorera", desktop: "Håll ned höger musknapp och dra. Du kan också gå till modellen med tabbtangenten och använda piltangenterna.", touch: "Dra med två fingrar samtidigt för att flytta vyn i sidled eller höjdled." },
+                select: { label: "Markera en del", status: "Välj en del för att se vad den gör", gesture: "Markera", desktop: "Klicka på en del eller välj den i listan. Konturen visar hela delen. Klicka på en tom yta för att ta bort markeringen.", touch: "Tryck på en del eller välj den i listan. Tryck på en tom yta för att ta bort markeringen." },
+                move: { label: "Flytta en del", status: "Dra i en färgad pil för att flytta delen", gesture: "Flytta", desktop: "Markera en del och välj Flytta. Dra i en pil för att flytta delen längs en axel eller i en liten ruta för att flytta den i ett plan. Finjustera med axelknapparna.", touch: "Markera en del, tryck på Flytta och dra i en färgad pil. Finjustera med axelknapparna." },
+                rotate: { label: "Rotera en del", status: "Dra i en färgad ring för att vrida delen", gesture: "Rotera", desktop: "Markera en del och välj Rotera. Dra i en färgad ring för att vrida delen kring en axel. Med axelknapparna vrider du den 5° i taget.", touch: "Markera en del, tryck på Rotera och dra i en färgad ring. Med axelknapparna vrider du delen 5° i taget." },
+                explode: { label: "Visa en sprängvy eller sätt ihop delarna", status: "Granska delarna i sprängvyn", gesture: "Sprängvy", desktop: "Välj Sprängvy för att visa delarna var för sig och Sätt ihop för att föra ihop dem igen. Välj Återställ för att även återgå till startvyn.", touch: "Tryck på Sprängvy för att se delarna var för sig och på Sätt ihop för att föra ihop dem igen." },
+                visibility: { label: "Dölj eller visa delar", status: "Dölj en del för att se vad som finns bakom", gesture: "Dölj eller visa", desktop: "Markera en del och välj Dölj delen. Välj Visa alla för att ta fram alla dolda delar eller välj en enskild del i listan för att visa den igen.", touch: "Markera en del och tryck på Dölj delen. Tryck på Visa alla eller välj en dold del i listan för att visa den igen." },
+                reset: { label: "Återställ modellen", status: "Återgå till modellens ursprungliga läge", gesture: "Återställ", desktop: "Välj Återställ för att visa alla delar i sina ursprungliga lägen och återgå till startvyn. Du kan också gå till modellen med tabbtangenten och trycka på 0.", touch: "Tryck på Återställ för att visa alla delar i sina ursprungliga lägen och återgå till startvyn." }
             }
         },
         ar: {
             help: "الدليل", title: "دليل التفاعل مع النموذج", close: "إغلاق دليل التفاعل", topic: "ماذا تريد أن تفعل؟",
-            keyboard: "لوحة المفاتيح: انتقل إلى النموذج بزر Tab. الأسهم لتحريك العرض، و+ / − للتقريب والإبعاد، و0 لإعادة الضبط.",
+            keyboard: "انتقل إلى النموذج بمفتاح Tab. استخدم الأسهم لإزاحة العرض، ومفتاحي + و− للتكبير والتصغير، ومفتاح 0 لإعادة الضبط.",
             topics: {
-                orbit: { label: "تدوير زاوية العرض", status: "اسحب لرؤية النموذج من زوايا مختلفة", gesture: "اسحب", desktop: "اضغط بزر الفأرة الأيسر واسحب فوق النموذج لتدوير زاوية العرض. تبقى المكوّنات في أماكنها.", touch: "اسحب بإصبع واحد فوق النموذج لرؤيته من زوايا مختلفة. تبقى المكوّنات في أماكنها." },
-                zoom: { label: "التقريب والإبعاد", status: "قرّب العرض لفحص التفاصيل", gesture: "تقريب", desktop: "حرّك عجلة الفأرة فوق النموذج. يمكنك أيضاً تحديد منطقة النموذج ثم الضغط على + أو −.", touch: "باعد بين إصبعين للتقريب، أو قرّبهما من بعضهما للإبعاد." },
-                pan: { label: "إزاحة العرض", status: "حرّك العرض جانبياً أو عمودياً", gesture: "إزاحة", desktop: "اضغط بزر الفأرة الأيمن واسحب، أو حدّد منطقة النموذج واستخدم مفاتيح الأسهم. تتحرك زاوية العرض جانبياً أو عمودياً.", touch: "اسحب بإصبعين معاً لإزاحة العرض جانبياً أو عمودياً." },
-                select: { label: "اختيار مكوّن", status: "اختر المكوّن كاملاً", gesture: "اختيار", desktop: "انقر على مكوّن أو اختره من القائمة أعلاه. يشمل إطار التحديد جميع أجزائه ذات المواد المختلفة. انقر في مساحة فارغة لإلغاء التحديد.", touch: "المس مكوّناً أو اختره من القائمة أعلاه. تُحدَّد جميع أجزائه ذات المواد المختلفة معاً. المس مساحة فارغة لإلغاء التحديد." },
-                move: { label: "تحريك مكوّن", status: "اسحب سهماً ملوّناً لتحريك المكوّن", gesture: "تحريك", desktop: "اختر مكوّناً، ثم «تحريك»، واسحب سهماً ملوّناً للتحريك على محوره. اسحب مقبضاً مربعاً صغيراً للتحريك ضمن مستوى.", touch: "اختر مكوّناً، ثم «تحريك»، واسحب سهماً ملوّناً على محوره. يتحرك المكوّن كاملاً بجميع أجزائه." },
-                rotate: { label: "تدوير مكوّن", status: "اسحب حلقة ملوّنة لتدوير المكوّن", gesture: "تدوير", desktop: "اختر مكوّناً، ثم «تدوير»، واسحب حلقة ملوّنة. تدور هنا جميع أجزاء المكوّن نفسه، وليس زاوية عرض الكاميرا.", touch: "اختر مكوّناً، ثم «تدوير»، واسحب حلقة ملوّنة لتدوير المكوّن كاملاً." },
-                explode: { label: "تفكيك العرض وإعادة التجميع", status: "استكشف المكوّنات بعد إبعادها عن بعضها", gesture: "تفكيك", desktop: "اختر «تفكيك» لإبعاد المكوّنات مع إبقاء مواد كل مكوّن مجتمعة. اختر «تجميع» لإعادتها، أو «إعادة الضبط» لاستعادة الحالة الأصلية بالكامل.", touch: "المس «تفكيك» لإبعاد المكوّنات الكاملة عن بعضها. المس «تجميع» لإعادتها، أو «إعادة الضبط» لاستعادة الحالة الأصلية بالكامل." },
-                visibility: { label: "إخفاء المكوّنات وإظهارها", status: "أخفِ مكوّناً لرؤية ما خلفه", gesture: "إخفاء / إظهار", desktop: "اختر مكوّناً ثم «إخفاء الجزء» لرؤية ما خلفه. يعيد «إظهار الكل» جميع المكوّنات المخفية. ويمكن إظهار مكوّن مخفي باختياره من القائمة.", touch: "اختر مكوّناً ثم المس «إخفاء الجزء». المس «إظهار الكل» لاستعادة المكوّنات المخفية، أو اختر مكوّناً مخفياً من القائمة لإظهاره." },
-                reset: { label: "إعادة ضبط النموذج", status: "إعادة الضبط تستعيد التجميع وزاوية العرض", gesture: "إعادة الضبط", desktop: "اختر «إعادة الضبط» لاستعادة مواقع المكوّنات ودورانها وإظهارها وزاوية الكاميرا الأصلية. يمكنك أيضاً تحديد منطقة النموذج والضغط على 0.", touch: "المس «إعادة الضبط» لاستعادة مواقع المكوّنات ودورانها وإظهارها وزاوية الكاميرا الأصلية." }
+                orbit: { label: "تغيير زاوية العرض", status: "اسحب لرؤية النموذج من زوايا مختلفة", gesture: "اسحب", desktop: "اضغط باستمرار على زر الفأرة الأيسر واسحب فوق النموذج لتغيير زاوية العرض. تبقى الأجزاء في مواضعها.", touch: "اسحب بإصبع واحد فوق النموذج لرؤيته من زوايا مختلفة. تبقى الأجزاء في مواضعها." },
+                zoom: { label: "التكبير والتصغير", status: "كبّر العرض لتفحّص التفاصيل", gesture: "تكبير وتصغير", desktop: "ضع المؤشّر فوق النموذج وحرّك عجلة الفأرة. يمكنك أيضًا الانتقال إلى النموذج بمفتاح Tab ثم الضغط على + أو −.", touch: "باعد بين إصبعين للتكبير أو قرّبهما من بعضهما للتصغير." },
+                pan: { label: "إزاحة العرض", status: "حرّك العرض أفقيًا أو عموديًا", gesture: "إزاحة", desktop: "اضغط باستمرار على زر الفأرة الأيمن واسحب. يمكنك أيضًا الانتقال إلى النموذج بمفتاح Tab واستخدام مفاتيح الأسهم.", touch: "اسحب بإصبعين معًا لتحريك العرض أفقيًا أو عموديًا." },
+                select: { label: "تحديد جزء", status: "اختر جزءًا للتعرّف على وظيفته", gesture: "اختيار", desktop: "انقر على جزء من النموذج أو اختره من القائمة. يحيط إطار بالجزء المحدّد كاملًا. انقر في مساحة فارغة لإلغاء التحديد.", touch: "المس جزءًا من النموذج أو اختره من القائمة. المس مساحة فارغة لإلغاء التحديد." },
+                move: { label: "تحريك جزء", status: "اسحب سهمًا ملوّنًا لتحريك الجزء", gesture: "تحريك", desktop: "حدّد جزءًا واختر «تحريك». اسحب سهمًا لتحريكه على محور واحد، أو مربّعًا صغيرًا لتحريكه على محورين. استخدم أزرار المحاور للضبط الدقيق.", touch: "حدّد جزءًا واضغط على «تحريك»، ثم اسحب سهمًا ملوّنًا. استخدم أزرار المحاور للضبط الدقيق." },
+                rotate: { label: "تدوير جزء", status: "اسحب حلقة ملوّنة لتدوير الجزء", gesture: "تدوير", desktop: "حدّد جزءًا واختر «تدوير». اسحب حلقة ملوّنة لتدويره حول محورها، أو استخدم أزرار المحاور لتدويره بمقدار 5 درجات في كل مرة.", touch: "حدّد جزءًا واضغط على «تدوير»، ثم اسحب حلقة ملوّنة. تتيح لك أزرار المحاور تدوير الجزء بمقدار 5 درجات في كل مرة." },
+                explode: { label: "تفكيك النموذج وإعادة تجميعه", status: "استكشف الأجزاء بعد فصلها", gesture: "تفكيك", desktop: "اختر «تفكيك» لعرض الأجزاء منفصلة، ثم «تجميع» لإعادتها إلى مواضعها. يعيد خيار «إعادة الضبط» زاوية العرض الأصلية أيضًا.", touch: "اضغط على «تفكيك» لعرض الأجزاء منفصلة، ثم على «تجميع» لإعادتها إلى مواضعها." },
+                visibility: { label: "إخفاء الأجزاء وإظهارها", status: "أخفِ جزءًا لرؤية ما خلفه", gesture: "إخفاء وإظهار", desktop: "حدّد جزءًا واختر «إخفاء الجزء». لاستعادة جميع الأجزاء المخفية، اختر «إظهار الكل». لإظهار جزء واحد فقط، اختره من القائمة.", touch: "حدّد جزءًا واضغط على «إخفاء الجزء». اضغط على «إظهار الكل» أو اختر جزءًا مخفيًا من القائمة لإظهاره." },
+                reset: { label: "إعادة ضبط النموذج", status: "أعِد النموذج وزاوية العرض إلى حالتهما الأولى", gesture: "إعادة الضبط", desktop: "اختر «إعادة الضبط» لإظهار جميع الأجزاء وإعادتها إلى مواضعها واتجاهاتها الأصلية واستعادة زاوية العرض الأولى. يمكنك أيضًا الانتقال إلى النموذج بمفتاح Tab والضغط على 0.", touch: "اضغط على «إعادة الضبط» لإظهار جميع الأجزاء وإعادتها إلى مواضعها واتجاهاتها الأصلية واستعادة زاوية العرض الأولى." }
             }
         }
     };

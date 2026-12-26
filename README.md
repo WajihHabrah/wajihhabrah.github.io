@@ -43,8 +43,14 @@ Each language has its own homepage, projects and education pages.
 - An interactive Three.js viewer for the Robotic Phantom Knee GLB model with
   orbit controls, component selection, exploded view, isolation, hiding,
   translation, rotation and reset controls.
-- Visitor-initiated 3D model loading with localized progress, failure and unsupported
-  graphics messages.
+- The 3D viewer starts automatically within 700 pixels of the assembly. It includes
+  localized loading and fallback messages and a separate direct GLB download.
+- All 83 selectable components have an explanation in each language. Select a
+  part by name or on the model, then choose Move or Rotate. The coloured
+  handles and the X, Y and Z buttons adjust the part along its local axes.
+  Reset restores the assembly. The Guide button opens the nine gesture topics.
+- The initial rotation and hand prompt can be paused or replayed. Card movement
+  and the viewer introduction respect reduced-motion preferences.
 - Mouse, touch and keyboard guidance for the 3D viewer, with a static image
   fallback when the interactive model is unavailable.
 
@@ -81,9 +87,11 @@ Commit the repository and push it to the branch configured as the GitHub Pages
 publishing source. No build command is required. Preserve the directory structure
 because page links and assets use relative paths.
 
-The 3D model is approximately 17 MB. The viewer downloads Three.js and the model
-only after a visitor chooses to load it. The video preview makes no YouTube
-request until the visitor chooses to play it. Both features need internet access.
+The 3D model is approximately 17 MB. On a thesis page, Three.js and the GLB
+load when the viewer approaches the viewport. The download link serves the
+original GLB independently of WebGL. It contains the assembly geometry and
+materials. The controls and guidance belong to the web page. The demonstration
+still waits for the visitor to play it before contacting YouTube.
 
 ## CV maintenance
 
@@ -160,6 +168,7 @@ wajihhabrah.github.io/
 │   ├── js/
 │   │   ├── interactive-model.js
 │   │   ├── model-loader.js
+│   │   ├── part-descriptions.js
 │   │   └── project.js
 │   │
 │   └── models/
@@ -182,8 +191,9 @@ wajihhabrah.github.io/
 - `project.css` controls project, clinical-engineering and coursework pages.
 - `project.js` controls mobile navigation, image dialogs and deferred video
   previews.
-- `model-loader.js` controls on-demand model loading and localized status or
+- `model-loader.js` controls proximity-based model loading and localized status or
   fallback messages.
+- `part-descriptions.js` matches component names to explanations in all three languages.
 - `interactive-model.js` controls Three.js selection, camera movement, exploded
   view, object transforms and keyboard interaction.
 - `sitemap.xml` lists the 15 localized HTML URLs and their language alternatives.

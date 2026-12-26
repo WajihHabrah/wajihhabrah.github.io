@@ -205,3 +205,41 @@ main li::marker { color: var(--primary); }
   .brand::before { width: 26px; height: 26px; }
   .hero-actions .button { padding-inline: 8px; }
 }
+
+/* The whole card stays readable as its picture and arrows respond to focus. */
+.card-actions .explore-model { color: var(--primary); }
+.card-actions { column-gap: 16px; }
+@media (prefers-reduced-motion: no-preference) {
+  .work-card, .education-card {
+    transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+  }
+  .card-actions .icon, .coursework-link .icon { transition: transform .25s ease, translate .25s ease; }
+  .work-card:focus-within, .education-card:focus-within {
+    border-color: #9ebbe3;
+    box-shadow: var(--shadow-md);
+  }
+  .card-actions a:is(:hover, :focus-visible) .directional,
+  .coursework-link:is(:hover, :focus-visible) .directional { translate: 4px; }
+  [dir="rtl"] .card-actions a:is(:hover, :focus-visible) .directional,
+  [dir="rtl"] .coursework-link:is(:hover, :focus-visible) .directional { translate: -4px; }
+  .explore-model:is(:hover, :focus-visible) .icon { transform: rotate(-15deg) scale(1.12); }
+  @media (hover: hover) and (pointer: fine) {
+    .work-card:hover, .education-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: #b4cbe9;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .card {
+      animation: card-arrival linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 27%;
+    }
+    .card:focus-within { animation: none; }
+    @keyframes card-arrival {
+      from { translate: 0 16px; }
+      to { translate: 0; }
+    }
+  }
+}

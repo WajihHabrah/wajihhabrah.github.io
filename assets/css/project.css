@@ -496,7 +496,8 @@ main {
     position: relative;
     display: block;
     width: 100%;
-    height: clamp(320px, 56vw, 640px);
+    min-width: 0;
+    height: clamp(390px, 46vw, 590px);
 
     background:
         linear-gradient(
@@ -516,14 +517,15 @@ main {
 
 .model-toolbar {
     display: flex;
-    align-items: center;
+    align-items: stretch;
     flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 12px;
 }
 
 .model-tool {
-    padding: 9px 14px;
+    min-height: 43px;
+    padding: 8px 13px;
 
     color: var(--text);
     background: var(--surface);
@@ -564,13 +566,8 @@ main {
     border-color: var(--primary);
 }
 
-.selected-part-name {
-    margin-inline-start: auto;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-}
-
 .model-loading {
+    z-index: 7;
     position: absolute;
     top: 55%;
     left: 50%;
@@ -636,14 +633,6 @@ main {
 
     50% {
         transform: translateX(8px);
-    }
-}
-
-@media (max-width: 600px) {
-    .selected-part-name {
-        width: 100%;
-        margin-top: 4px;
-        margin-inline-start: 0;
     }
 }
 
@@ -956,8 +945,6 @@ html[dir="rtl"] .case-study-label {
 }
 
 .model-keyboard-help { color: var(--text-muted); font-size: .9rem; }
-.part-select-label { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; width: 100%; font-size: .95rem; }
-.part-select-label select { min-height: 42px; width: min(100%,420px); padding: 7px 10px; background: white; border: 1px solid var(--border); border-radius: 6px; color: var(--text); }
 .interactive-model canvas:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
 @media (max-width: 700px) { .case-intro-grid, .results-grid { grid-template-columns: 1fr; } header { padding: 34px 20px; } }
 @media (max-width: 480px) {
@@ -994,22 +981,22 @@ html[dir="rtl"] .case-study-label {
 .model-guide-axes span:nth-child(3) { color: #1d4ed8; }
 .model-guide-demo[data-gesture="orbit"] .model-guide-hand-first,
 .model-guide-demo[data-gesture="pan"] .model-guide-hand-first,
-.model-guide-demo[data-gesture="move"] .model-guide-hand-first { animation: guide-hand-drag 2.8s ease-in-out infinite; }
-.model-guide-demo[data-gesture="zoom"][data-input="mouse"] .model-guide-hand-first { animation: guide-hand-scroll 2.5s ease-in-out infinite; }
+.model-guide-demo[data-gesture="move"] .model-guide-hand-first { animation: guide-hand-drag 2.8s ease-in-out 2; }
+.model-guide-demo[data-gesture="zoom"][data-input="mouse"] .model-guide-hand-first { animation: guide-hand-scroll 2.5s ease-in-out 2; }
 .model-guide-demo[data-gesture="zoom"][data-input="touch"] .model-guide-hand-second,
 .model-guide-demo[data-gesture="pan"][data-input="touch"] .model-guide-hand-second { display: block; left: calc(50% + 1px); }
 .model-guide-demo[data-gesture="zoom"][data-input="touch"] .model-guide-hand-first,
 .model-guide-demo[data-gesture="pan"][data-input="touch"] .model-guide-hand-first { left: calc(50% - 39px); }
-.model-guide-demo[data-gesture="zoom"][data-input="touch"] .model-guide-hand-first { animation: guide-pinch-left 2.8s ease-in-out infinite; }
-.model-guide-demo[data-gesture="zoom"][data-input="touch"] .model-guide-hand-second { animation: guide-pinch-right 2.8s ease-in-out infinite; }
-.model-guide-demo[data-gesture="pan"][data-input="touch"] .model-guide-hand-second { animation: guide-hand-drag 2.8s ease-in-out infinite; }
+.model-guide-demo[data-gesture="zoom"][data-input="touch"] .model-guide-hand-first { animation: guide-pinch-left 2.8s ease-in-out 2; }
+.model-guide-demo[data-gesture="zoom"][data-input="touch"] .model-guide-hand-second { animation: guide-pinch-right 2.8s ease-in-out 2; }
+.model-guide-demo[data-gesture="pan"][data-input="touch"] .model-guide-hand-second { animation: guide-hand-drag 2.8s ease-in-out 2; }
 .model-guide-demo[data-gesture="select"] .model-guide-hand-first,
 .model-guide-demo[data-gesture="visibility"] .model-guide-hand-first,
-.model-guide-demo[data-gesture="reset"] .model-guide-hand-first { animation: guide-hand-tap 2.4s ease-in-out infinite; }
-.model-guide-demo[data-gesture="rotate"] .model-guide-hand-first { transform-origin: 50% 90%; animation: guide-hand-rotate 2.8s ease-in-out infinite; }
+.model-guide-demo[data-gesture="reset"] .model-guide-hand-first { animation: guide-hand-tap 2.4s ease-in-out 2; }
+.model-guide-demo[data-gesture="rotate"] .model-guide-hand-first { transform-origin: 50% 90%; animation: guide-hand-rotate 2.8s ease-in-out 2; }
 .model-guide-demo[data-gesture="move"] .model-guide-axes,
 .model-guide-demo[data-gesture="rotate"] .model-guide-axes { display: flex; }
-.model-guide-demo[data-gesture="explode"] .model-guide-hand-first { animation: guide-hand-drag 2.8s ease-in-out infinite; }
+.model-guide-demo[data-gesture="explode"] .model-guide-hand-first { animation: guide-hand-drag 2.8s ease-in-out 2; }
 .model-toolbar .is-guided { outline: 3px solid #2563eb; outline-offset: 3px; box-shadow: 0 0 0 6px #dbeafe; }
 @keyframes guide-hand-drag { 0%,100% { transform: translateX(-14px); } 50% { transform: translateX(14px); } }
 @keyframes guide-hand-scroll { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
@@ -1018,14 +1005,161 @@ html[dir="rtl"] .case-study-label {
 @keyframes guide-hand-tap { 0%,35%,100% { transform: scale(1); } 50%,65% { transform: translateY(3px) scale(.92); } }
 @keyframes guide-hand-rotate { 0%,100% { transform: rotate(-20deg); } 50% { transform: rotate(20deg); } }
 @media (max-width: 600px) {
-    .model-guide-panel { padding: 12px; max-height: calc(100% - 112px); }
+    .model-guide-panel {
+        top: 8px;
+        inset-inline-end: 8px;
+        width: min(350px, calc(100% - 16px));
+        max-height: calc(100% - 72px);
+        padding: 8px 12px;
+    }
+    .model-guide-heading { margin-bottom: 0; }
+    .model-guide-label { margin-bottom: 4px; }
+    .model-guide-instruction { margin: 8px 0; line-height: 1.45; }
+    .model-guide-keyboard { margin-top: 6px; padding-top: 6px; }
     .model-guide-dock { gap: 8px; inset-inline: 10px; bottom: 10px; }
     .model-guide-status { max-width: calc(100% - 80px); padding: 8px 10px; }
-    .model-guide-demo { height: 90px; }
+    .model-guide-demo { height: 78px; margin-top: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .model-guide-hand { animation: none !important; }
     .model-guide-demo[data-gesture="zoom"][data-input="touch"] .model-guide-hand-second { transform: scaleX(-1); }
+}
+
+/* Manipulation instructions remain visible while rotating or moving parts. */
+.explorer-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    gap: 14px;
+}
+.explorer-heading h2 { margin: 0; }
+.model-download { padding-inline: 16px; flex-wrap: wrap; row-gap: 4px; }
+.model-download small { color: var(--text-muted); font-weight: 500; }
+.model-download .icon { color: var(--primary); }
+.model-quick-start { margin: 12px 0 6px; max-width: 90ch; font-size: 1.06rem; }
+.download-info, .model-context { margin: 6px 0; color: var(--text-muted); font-size: .91rem; }
+.model-context { max-width: 92ch; }
+.interactive-model-figure { margin: 22px 0 8px; }
+.interactive-model-shell {
+    padding: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+}
+.model-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+}
+
+.interactive-model[aria-busy="true"]::before { content: ""; position: absolute; inset: 12%; opacity: .18; background: url(../images/projects/robotic-phantom-knee-overview.png) center / contain no-repeat; }
+
+.motion-toggle {
+    position: absolute;
+    top: 12px;
+    inset-inline-end: 12px;
+    z-index: 6;
+    border-radius: 8px;
+    border: 1px solid #c9daef;
+    background: #fff;
+    color: var(--primary-dark);
+    min-height: 36px;
+    padding: 6px 12px;
+    font: 600 .84rem/1.5 "Segoe UI", Arial, sans-serif;
+}
+.motion-toggle:hover { background: var(--soft-blue); }
+.interactive-model:has(.model-guide-panel:not([hidden])) .motion-toggle { visibility: hidden; }
+.part-select-label {
+    flex: 1 1 210px;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+.part-select-label select {
+    min-height: 42px;
+    padding: 7px 10px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    font-size: .92rem;
+    color: var(--text);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+.part-inspector {
+    flex-basis: 100%;
+    display: flex;
+    gap: 10px 24px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    margin-top: 4px;
+    background: var(--soft-blue);
+    border-radius: 10px;
+}
+.part-description { flex: 1 1 340px; min-width: 0; }
+.part-description > span { display: block; overflow-wrap: anywhere; }
+.selected-part-name { color: var(--text); font-weight: 700; font-size: .97rem; }
+#part-description { color: #384f6a; font-size: .91rem; }
+.part-example {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 14px;
+    min-height: 44px;
+    border: 1px solid var(--primary);
+    background: var(--primary);
+    border-radius: 8px;
+    color: white;
+    font-weight: 650;
+    font-size: .92rem;
+}
+.part-example:hover { background: var(--primary-dark); }
+.part-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.part-steps > span:first-child { flex-basis: 100%; color: #354d6b; font-size: .84rem; }
+.axis-pair { display: inline-flex; gap: 3px; }
+.axis-pair button {
+    border: 1px solid #c2d2e8;
+    color: #b32627;
+    font: 650 .9rem/1 "Segoe UI", Arial, sans-serif;
+    min-height: 38px;
+    min-width: 40px;
+    background: white;
+    border-radius: 6px;
+}
+.axis-pair[data-axis="Y"] button { color: #166336; }
+.axis-pair[data-axis="Z"] button { color: #174bb8; }
+.axis-pair button:hover { border-color: currentColor; }
+.axis-pair button:active { background: var(--background); }
+@media (max-width: 1050px) {
+    .part-select-label { flex-basis: 100%; }
+    .model-tool { flex: 1 1 auto; }
+}
+@media (max-width: 860px) {
+    .interactive-model { height: clamp(370px, 72vw, 480px); }
+    .part-inspector { padding: 12px; }
+    .model-stage + .model-toolbar { margin: 12px 0 0; }
+}
+@media (max-width: 600px) {
+    .model-download { font-size: .93rem; padding: 10px; }
+    .model-quick-start { font-size: 1rem; }
+    .interactive-model-shell { padding: 9px; }
+    .model-tool { padding: 8px; }
+    .model-toolbar { gap: 6px; }
+    .part-steps { gap: 5px; }
+    .axis-pair button { min-width: 36px; min-height: 40px; }
+    .model-guide-status { font-size: .81rem; }
+    .part-example { width: 100%; justify-content: center; }
+    .part-steps > span:first-child { font-size: .82rem; }
 }
 
 /* Complete thesis purchase inventory. Native disclosures work without JavaScript. */

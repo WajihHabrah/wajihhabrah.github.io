@@ -116,7 +116,8 @@
       <h1>Robotic Phantom Knee &amp; Digital Twin</h1>
       <p class="summary">I built a robotic knee and connected it to a Unity digital twin to study how exoskeletons interact with the joint. In subsystem tests, data streamed reliably over ROS–TCP and the pneumatic system tracked its target pressure. The complete system still needs validation.</p>
       <div class="action-links header-actions">
-        <a class="button" href="#demonstration"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z"/></svg>Watch the demonstration</a>
+        <a class="button" href="#interactive-explorer"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>Explore in 3D</a>
+        <a class="button secondary" href="#demonstration"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z"/></svg>Watch the demonstration</a>
         <a class="button secondary" href="https://hdl.handle.net/20.500.12380/311285" target="_blank"
           rel="noopener noreferrer">Read the official thesis</a>
       </div>
@@ -205,10 +206,14 @@
       </div>
     </section>
     <section id="interactive-explorer">
-      <h2>Explore the 3D Assembly</h2>
-
-      <p>This browser explorer shows the mechanical assembly and its parts. The ROS-connected digital twin is the Unity
-        environment shown in the project demonstration.</p>
+      <div class="explorer-heading">
+        <h2>Explore the 3D Assembly</h2>
+        <a class="button secondary model-download" href="../assets/models/robotic-phantom-knee.glb" download="robotic-phantom-knee.glb" aria-describedby="download-info">
+          <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Download 3D model</span> <small>GLB · 17 MB</small>
+        </a>
+      </div>
+      <p class="model-quick-start" id="model-quick-start">Pick a part in the model or the list. Choose <strong>Move</strong> and drag a coloured arrow, or <strong>Rotate</strong> and drag a coloured ring. Choose <strong>Reset</strong> to start over.</p>
+      <p class="download-info" id="download-info">The file contains the mechanical assembly. Use the controls here to move its parts.</p>
 
       <figure class="interactive-model-figure">
 
@@ -222,7 +227,6 @@
               <p id="model-message" role="status" tabindex="-1">Rotate the assembly, isolate a component or inspect an exploded view.</p>
               <noscript><p>Enable JavaScript to load the 3D model.</p></noscript>
               <div class="action-links">
-                <button class="button" type="button" id="load-model" aria-controls="interactive-model" hidden>Load 3D model (17 MB)</button>
                 <button class="button secondary" type="button" id="retry-model" hidden>Try again</button><a
                   href="../assets/images/projects/robotic-phantom-knee-overview.png" target="_blank"
                   rel="noopener noreferrer">View larger image</a>
@@ -231,9 +235,13 @@
           </div>
           <div class="model-toolbar" role="group" aria-label="3D model controls" hidden="">
 
-            <label class="part-select-label" for="model-part-select">Choose a component<select id="model-part-select">
+            <label class="part-select-label" for="model-part-select">
+              <span class="component-sr-only">Choose a component</span>
+              <select id="model-part-select">
                 <option value="">Choose a component</option>
-              </select></label><button class="model-tool is-active" type="button" data-transform-mode="select"
+              </select>
+            </label>
+            <button class="model-tool is-active" type="button" data-transform-mode="select"
               aria-pressed="true">
               Select
             </button>
@@ -262,26 +270,35 @@
               Reset
             </button>
 
-            <span class="selected-part-name" id="selected-part-name" aria-live="polite">
-              No part selected
-            </span>
-
-          </div>
-
-          <div class="interactive-model" id="interactive-model" role="group" tabindex="-1"
-            aria-label="Interactive 3D model of the Robotic Phantom Knee" hidden="">
-
-            <div class="model-interaction-hint" id="model-interaction-hint" aria-hidden="true">
-
-              <img class="model-controls-prompt" src="../assets/images/model-viewer-hand-prompt.svg" alt=""
-                loading="lazy" decoding="async">
-
+            <div class="part-inspector">
+              <div class="part-description" aria-live="polite" aria-atomic="true">
+                <span class="selected-part-name" id="selected-part-name">No part selected</span>
+                <span id="part-description" data-placeholder="Choose any of the 83 parts to see what it does.">Choose any of the 83 parts to see what it does.</span>
+              </div>
+              <button type="button" class="part-example" id="part-example"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3m14-6 3 3-3 3M9 19l3 3 3-3"/></svg>Try moving the rear cover</button>
+              <div id="part-steps" class="part-steps" role="group" aria-label="Adjust the selected part" hidden>
+                <span>Use the axis buttons for small adjustments.</span>
+              </div>
             </div>
 
           </div>
 
-          <div class="model-loading" id="model-loading" role="status" hidden="">
-            Loading 3D model…
+          <div class="model-stage">
+            <div class="interactive-model" id="interactive-model" role="group" tabindex="-1"
+              aria-label="Interactive 3D model of the Robotic Phantom Knee" hidden="">
+
+              <div class="model-interaction-hint" id="model-interaction-hint" aria-hidden="true">
+
+                <img class="model-controls-prompt" src="../assets/images/model-viewer-hand-prompt.svg" alt=""
+                  loading="lazy" decoding="async">
+
+              </div>
+
+            </div>
+
+            <div class="model-loading" id="model-loading" role="status" hidden="">
+              Loading 3D model…
+            </div>
           </div>
 
         </div>
@@ -294,6 +311,8 @@
       </figure>
       <p class="model-keyboard-help" id="model-keyboard-help">Keyboard: focus the model with Tab or click inside it. Use
         arrow keys to pan, + or − to zoom, and 0 to reset. Choose individual parts from the component list.</p>
+      <p class="model-context">This browser explorer shows the mechanical assembly and its parts. The ROS-connected digital twin is the Unity
+        environment shown in the project demonstration.</p>
     </section>
     <section id="contribution">
       <h2>My Engineering Contribution</h2>

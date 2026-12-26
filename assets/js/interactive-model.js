@@ -1,3 +1,4 @@
+import { describePart } from "./part-descriptions.js";
 import * as THREE from "three";
 
 import { OrbitControls } from
@@ -106,16 +107,36 @@ function initializeViewer() {
         )
         : null;
 
-    const prefersReducedMotion =
-        window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        ).matches;
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let prefersReducedMotion = motionPreference.matches;
+    motionPreference.addEventListener("change", () => {
+        prefersReducedMotion = motionPreference.matches;
+        if (prefersReducedMotion) stopIntroMotion();
+        updateIntroMotion();
+    });
 
     let modelIsReady = false;
     let viewerIsVisible = false;
     let userHasInteracted = false;
-    let hintHasBeenShown = false;
-    let hintTimer = null;
+    const motionLabels = {
+        en: ["Pause motion", "Replay motion"],
+        sv: ["Pausa rörelsen", "Spela upp igen"],
+        ar: ["إيقاف الحركة مؤقتًا", "إعادة تشغيل الحركة"]
+    }[interfaceLanguage] || ["Pause motion", "Replay motion"];
+    const motionButton = document.createElement("button");
+    motionButton.className = "motion-toggle";
+    motionButton.type = "button";
+    motionButton.textContent = motionLabels[0];
+    motionButton.hidden = true;
+    container.append(motionButton);
+    motionButton.addEventListener("click", () => {
+        if (!userHasInteracted) {
+            stopIntroMotion();
+        } else {
+            userHasInteracted = false;
+            updateIntroMotion();
+        }
+    });
 
     let pointerStartX = 0;
     let pointerStartY = 0;
@@ -153,7 +174,8 @@ function initializeViewer() {
     container.appendChild(renderer.domElement);
     renderer.domElement.tabIndex = 0;
     renderer.domElement.setAttribute("aria-label", viewerText.canvasLabel);
-    renderer.domElement.setAttribute("aria-describedby", "model-keyboard-help");
+    renderer.domElement.setAttribute("aria-describedby", "model-quick-start model-keyboard-help");
+    renderer.domElement.addEventListener("focus", stopIntroMotion);
     renderer.domElement.addEventListener("webglcontextlost", (event) => {
         event.preventDefault();
         renderer.setAnimationLoop(null);
@@ -165,6 +187,7 @@ function initializeViewer() {
     "pointerdown",
     (event) => {
         interactionGuide?.setInput(event.pointerType);
+        stopIntroMotion();
         activePointers.add(event.pointerId);
         if (activePointers.size > 1) {
             multiTouchGesture = true;
@@ -234,6 +257,7 @@ function initializeViewer() {
         document.querySelector(".model-toolbar");
 
     if (modelToolbar) {
+        modelToolbar.addEventListener("focusin", stopIntroMotion);
         modelToolbar.addEventListener(
             "pointerdown",
             stopIntroMotion
@@ -301,6 +325,54 @@ function initializeViewer() {
         }
     });
     const partSelect = document.getElementById("model-part-select");
+    const partNote = document.getElementById("part-description");
+    const example = document.getElementById("part-example");
+    const steps = document.getElementById("part-steps");
+    let stepLength = 0;
+
+    // Buttons offer the same local axes as the drag handles on touch and keyboard.
+    for (const axis of ["X", "Y", "Z"]) {
+        const pair = document.createElement("span");
+        pair.className = "axis-pair";
+        pair.dir = "ltr";
+        pair.dataset.axis = axis;
+        for (const sign of [-1, 1]) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = axis + (sign < 0 ? "−" : "+");
+            button.addEventListener("click", () => {
+                if (!selectedPart) return;
+                // Complete a pending explode/reset so it cannot overwrite a nudge.
+                if (partAnimation) updatePartAnimation(Infinity);
+                if (resetAnimation) updateResetAnimation(Infinity);
+                if (activeTransformMode === "rotate") {
+                    selectedPart["rotate" + axis](sign * Math.PI / 36);
+                } else if (activeTransformMode === "translate") {
+                    selectedPart["translate" + axis](sign * stepLength);
+                }
+                selectedPart.updateMatrixWorld(true);
+            });
+            pair.append(button);
+        }
+        steps.append(pair);
+    }
+    function updatePartInfo() {
+        partNote.textContent = selectedPart
+            ? describePart(partNames.get(selectedPart), interfaceLanguage)
+            : partNote.dataset.placeholder;
+        steps.hidden = !selectedPart || activeTransformMode === "select";
+        example.hidden = Boolean(selectedPart);
+    }
+    example.addEventListener("click", () => {
+        const part = selectableParts.find(item => partNames.get(item) === "Thigh Rear Cover");
+        if (!part) return;
+        stopIntroMotion();
+        part.visible = true;
+        setSelectedPart(part);
+        setTransformMode("translate");
+        interactionGuide.showTopic("move");
+        steps.querySelector("button").focus({preventScroll: true});
+    });
     partSelect?.addEventListener("change", () => {
         stopIntroMotion();
         const part = partSelect.value === "" ? null : selectableParts[Number(partSelect.value)];
@@ -308,20 +380,15 @@ function initializeViewer() {
         setSelectedPart(part || null);
     });
 
-    const viewerObserver =
-        new IntersectionObserver(
-            (entries) => {
-                viewerIsVisible =
-                    entries[0].isIntersecting;
-
-                updateIntroMotion();
-            },
-            {
-                threshold: 0.45
-            }
-        );
-
-    viewerObserver.observe(container);
+    if ("IntersectionObserver" in window) {
+        const viewerObserver = new IntersectionObserver(([entry]) => {
+            viewerIsVisible = entry.isIntersecting;
+            updateIntroMotion();
+        }, { threshold: [0, 0.45] });
+        viewerObserver.observe(container);
+    } else {
+        viewerIsVisible = true;
+    }
 
     let activeTransformMode = "select";
 
@@ -407,6 +474,7 @@ function initializeViewer() {
     /* Load the GLB model */
 
     const modelLoader = new GLTFLoader();
+    let lastProgress = 0;
 
     const modelUrl = new URL(
         "../models/robotic-phantom-knee.glb",
@@ -433,6 +501,7 @@ function initializeViewer() {
             });
 
             centreModel(model);
+            stepLength = new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3()).length() / 50;
 
             selectableParts.forEach((part) => {
                 originalTransforms.set(part, {
@@ -485,8 +554,10 @@ function initializeViewer() {
                     100
                 );
 
-                loadingMessage.textContent =
-                    viewerText.loading(percentage);
+                if (percentage >= lastProgress + 10 || percentage === 100) {
+                    lastProgress = percentage;
+                    loadingMessage.textContent = viewerText.loading(percentage);
+                }
             }
         },
 
@@ -936,6 +1007,8 @@ function updatePartAnimation(time) {
             !prefersReducedMotion;
 
         orbitControls.autoRotate = shouldRun;
+        motionButton.hidden = !modelIsReady || prefersReducedMotion;
+        motionButton.textContent = motionLabels[userHasInteracted ? 1 : 0];
 
         if (shouldRun && interactionHint) {
             const promptWasHidden =
@@ -964,10 +1037,7 @@ function updatePartAnimation(time) {
         userHasInteracted = true;
         orbitControls.autoRotate = false;
 
-        if (hintTimer) {
-            window.clearTimeout(hintTimer);
-            hintTimer = null;
-        }
+        motionButton.textContent = motionLabels[1];
 
         if (interactionHint) {
             interactionHint.classList.remove(
@@ -1023,6 +1093,7 @@ function updatePartAnimation(time) {
     
     function setTransformMode(mode) {
     activeTransformMode = mode;
+    updatePartInfo();
     interactionGuide?.setContext(
         !selectedPart ? "select" : mode === "translate" ? "move" : mode === "rotate" ? "rotate" : "select"
     );
@@ -1100,6 +1171,7 @@ function getPartName(part) {
 
 function setSelectedPart(part) {
     selectedPart = part;
+    updatePartInfo();
     interactionGuide?.setContext(
         !part ? "orbit" : activeTransformMode === "translate" ? "move" : activeTransformMode === "rotate" ? "rotate" : "select"
     );
@@ -1270,7 +1342,7 @@ function fitCameraToModel(camera, controls, model) {
     const distance =
         maximumDimension /
         (2 * Math.tan(fieldOfView / 2)) *
-        1.35;
+        (camera.aspect < 1.25 ? 1.3 : 1.1);
 
     camera.position.set(
         distance,
@@ -1405,9 +1477,11 @@ function createModelGuide({ container, toolbar, handSource, language, onOpen }) 
     gesture.dir = language === "ar" ? "rtl" : "ltr";
     demo.append(arrow, ...hands, axes, gesture);
     const instruction = element("p", "model-guide-instruction");
+    instruction.setAttribute("aria-live", "polite");
     const keyboard = element("p", "model-guide-keyboard", copy.keyboard);
     panel.append(headingRow, label, topicSelect, demo, instruction, keyboard);
     container.append(dock, panel);
+    panel.addEventListener("focusin", onOpen);
 
     const targets = {
         select: '#model-part-select', move: '[data-transform-mode="translate"]',
@@ -1440,15 +1514,20 @@ function createModelGuide({ container, toolbar, handSource, language, onOpen }) 
         clearHighlights();
         if (restoreFocus) toggle.focus({ preventScroll: true });
     }
+    function openPanel(key, focus = false) {
+        panel.hidden = false;
+        panel.scrollTop = 0;
+        toggle.setAttribute("aria-expanded", "true");
+        manualTopic = false;
+        renderTopic(key);
+        if (focus) topicSelect.focus();
+    }
     toggle.addEventListener("click", () => {
         if (!panel.hidden) {
             closePanel();
         } else {
             onOpen();
-            panel.hidden = false;
-            toggle.setAttribute("aria-expanded", "true");
-            manualTopic = false;
-            renderTopic(context);
+            openPanel(context, true);
         }
     });
     close.addEventListener("click", () => closePanel(true));
@@ -1465,6 +1544,7 @@ function createModelGuide({ container, toolbar, handSource, language, onOpen }) 
     });
     renderTopic(context);
     return {
+        showTopic(key) { manualTopic = false; renderTopic(key); },
         setInput(pointerType) {
             if (!["mouse", "touch", "pen"].includes(pointerType)) return;
             const nextTouch = pointerType === "touch";

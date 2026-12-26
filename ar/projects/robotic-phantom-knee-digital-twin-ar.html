@@ -105,7 +105,8 @@
       <h1>الركبة الروبوتية المحاكية والتوأم الرقمي</h1>
       <p class="summary">طوّرت نموذجًا روبوتيًا للركبة وربطته بتوأم رقمي في <bdi>Unity</bdi> لدراسة تفاعل الهيكل الخارجي مع المفصل. أظهرت اختبارات الأنظمة الفرعية استقرار نقل البيانات عبر <bdi>ROS–TCP</bdi> وقدرة النظام الهوائي على تتبّع الضغط المطلوب. ما زال الأداء الكلي للنظام بحاجة إلى التحقق.</p>
       <div class="action-links header-actions">
-        <a class="button" href="#demonstration"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z"/></svg>مشاهدة العرض العملي</a>
+        <a class="button" href="#interactive-explorer"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>استكشف النموذج ثلاثي الأبعاد</a>
+        <a class="button secondary" href="#demonstration"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z"/></svg>مشاهدة العرض العملي</a>
         <a class="button secondary" href="https://hdl.handle.net/20.500.12380/311285" target="_blank"
           rel="noopener noreferrer">قراءة
           الرسالة الرسمية</a>
@@ -182,9 +183,14 @@
 
     </section>
     <section id="interactive-explorer">
-      <h2>استكشاف التجميع ثلاثي الأبعاد</h2>
-      <p>يعرض هذا المستكشف البنية الميكانيكية وأجزاء التجميع. أما التوأم الرقمي المتصل بالنظام الفعلي عبر ROS 2
-        فهو بيئة Unity الموضحة في العرض العملي.</p>
+      <div class="explorer-heading">
+        <h2>استكشاف التجميع ثلاثي الأبعاد</h2>
+        <a class="button secondary model-download" href="../../assets/models/robotic-phantom-knee.glb" download="robotic-phantom-knee.glb" aria-describedby="download-info">
+          <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>تنزيل النموذج ثلاثي الأبعاد</span> <small><bdi>GLB</bdi> · 17 ميغابايت</small>
+        </a>
+      </div>
+      <p class="model-quick-start" id="model-quick-start">حدّد جزءًا في النموذج أو اختره من القائمة. اختر <strong>«تحريك»</strong> واسحب سهمًا ملوّنًا، أو <strong>«تدوير»</strong> واسحب حلقة ملوّنة. للبدء من جديد، اختر <strong>«إعادة الضبط»</strong>.</p>
+      <p class="download-info" id="download-info">يحتوي الملف على التجميع الميكانيكي. استخدم أدوات هذه الصفحة لتحريك أجزائه.</p>
 
       <figure class="interactive-model-figure">
         <div class="interactive-model-shell">
@@ -196,7 +202,6 @@
               <p id="model-message" role="status" tabindex="-1">يمكنك تدوير النموذج أو عزل أحد مكوّناته أو عرض أجزائه مفكّكة.</p>
               <noscript><p>فعّل JavaScript لتحميل النموذج ثلاثي الأبعاد.</p></noscript>
               <div class="action-links">
-                <button class="button" type="button" id="load-model" aria-controls="interactive-model" hidden>تحميل النموذج ثلاثي الأبعاد (17 ميغابايت)</button>
                 <button class="button secondary" type="button" id="retry-model" hidden>إعادة
                   المحاولة</button><a href="../../assets/images/projects/robotic-phantom-knee-overview.png"
                   target="_blank" rel="noopener noreferrer">عرض الصورة بحجم أكبر</a>
@@ -204,9 +209,13 @@
             </div>
           </div>
           <div class="model-toolbar" role="group" aria-label="أدوات التحكم بالنموذج ثلاثي الأبعاد" hidden="">
-            <label class="part-select-label" for="model-part-select">اختيار مكوّن<select id="model-part-select">
+            <label class="part-select-label" for="model-part-select">
+              <span class="component-sr-only">اختيار مكوّن</span>
+              <select id="model-part-select">
                 <option value="">اختيار مكوّن</option>
-              </select></label><button class="model-tool is-active" type="button" data-transform-mode="select"
+              </select>
+            </label>
+            <button class="model-tool is-active" type="button" data-transform-mode="select"
               aria-pressed="true">اختيار</button>
             <button class="model-tool" type="button" data-transform-mode="translate" aria-pressed="false">تحريك</button>
             <button class="model-tool" type="button" data-transform-mode="rotate" aria-pressed="false">تدوير</button>
@@ -214,10 +223,20 @@
             <button class="model-tool" type="button" data-model-action="hide" disabled>إخفاء الجزء</button>
             <button class="model-tool" type="button" data-model-action="show-all">إظهار الكل</button>
             <button class="model-tool" type="button" data-model-action="reset">إعادة الضبط</button>
-            <span class="selected-part-name" id="selected-part-name" aria-live="polite">لم يتم تحديد أي
+            <div class="part-inspector">
+              <div class="part-description" aria-live="polite" aria-atomic="true">
+                <span class="selected-part-name" id="selected-part-name">لم يتم تحديد أي
               جزء</span>
+                <span id="part-description" data-placeholder="اختر أحد الأجزاء الـ83 للتعرّف على وظيفته.">اختر أحد الأجزاء الـ83 للتعرّف على وظيفته.</span>
+              </div>
+              <button type="button" class="part-example" id="part-example"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3m14-6 3 3-3 3M9 19l3 3 3-3"/></svg>جرّب تحريك الغطاء الخلفي</button>
+              <div id="part-steps" class="part-steps" role="group" aria-label="ضبط الجزء المحدد" hidden>
+                <span>استخدم أزرار المحاور لإجراء تعديلات صغيرة.</span>
+              </div>
+            </div>
           </div>
 
+          <div class="model-stage">
           <div class="interactive-model" id="interactive-model" role="group" tabindex="-1"
             aria-label="نموذج تفاعلي ثلاثي الأبعاد للركبة الروبوتية المحاكية" hidden="">
             <div class="model-interaction-hint" id="model-interaction-hint" aria-hidden="true">
@@ -227,6 +246,7 @@
           </div>
           <div class="model-loading" id="model-loading" role="status" hidden="">جارٍ تحميل النموذج ثلاثي
             الأبعاد…</div>
+          </div>
         </div>
 
         <figcaption class="image-caption">
@@ -237,6 +257,8 @@
       <p class="model-keyboard-help" id="model-keyboard-help">لوحة المفاتيح: انقر داخل النموذج أو انتقل إليه بزر
         Tab. استخدم الأسهم للتحريك، و+ أو − للتكبير والتصغير، و0 لإعادة الضبط. يمكن اختيار الأجزاء من القائمة.
       </p>
+      <p class="model-context">يعرض هذا المستكشف البنية الميكانيكية وأجزاء التجميع. أما التوأم الرقمي المتصل بالنظام الفعلي عبر ROS 2
+        فهو بيئة Unity الموضحة في العرض العملي.</p>
     </section>
     <section id="contribution">
       <h2>مساهمتي الهندسية</h2>

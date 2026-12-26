@@ -1026,21 +1026,9 @@ html[dir="rtl"] .case-study-label {
 }
 
 /* Manipulation instructions remain visible while rotating or moving parts. */
-.explorer-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
-    gap: 14px;
-}
-.explorer-heading h2 { margin: 0; }
-.model-download { padding-inline: 16px; flex-wrap: wrap; row-gap: 4px; }
-.model-download small { color: var(--text-muted); font-weight: 500; }
-.model-download .icon { color: var(--primary); }
+#interactive-explorer > h2 { margin: 0 0 12px; }
 .model-quick-start { margin: 12px 0 6px; max-width: 90ch; font-size: 1.06rem; }
-.download-info, .model-context { margin: 6px 0; color: var(--text-muted); font-size: .91rem; }
-.model-context { max-width: 92ch; }
+.model-context { margin: 6px 0; color: var(--text-muted); font-size: .91rem; max-width: 92ch; }
 .interactive-model-figure { margin: 22px 0 8px; }
 .interactive-model-shell {
     padding: 14px;
@@ -1150,7 +1138,6 @@ html[dir="rtl"] .case-study-label {
     .model-stage + .model-toolbar { margin: 12px 0 0; }
 }
 @media (max-width: 600px) {
-    .model-download { font-size: .93rem; padding: 10px; }
     .model-quick-start { font-size: 1rem; }
     .interactive-model-shell { padding: 9px; }
     .model-tool { padding: 8px; }

@@ -44,7 +44,7 @@ Each language has its own homepage, projects and education pages.
   orbit controls, component selection, exploded view, isolation, hiding,
   translation, rotation and reset controls.
 - The 3D viewer starts automatically within 700 pixels of the assembly. It includes
-  localized loading and fallback messages and a separate direct GLB download.
+  localized loading and fallback messages.
 - All 83 selectable components have an explanation in each language. Select a
   part by name or on the model, then choose Move or Rotate. The coloured
   handles and the X, Y and Z buttons adjust the part along its local axes.
@@ -88,10 +88,8 @@ publishing source. No build command is required. Preserve the directory structur
 because page links and assets use relative paths.
 
 The 3D model is approximately 17 MB. On a thesis page, Three.js and the GLB
-load when the viewer approaches the viewport. The download link serves the
-original GLB independently of WebGL. It contains the assembly geometry and
-materials. The controls and guidance belong to the web page. The demonstration
-still waits for the visitor to play it before contacting YouTube.
+load when the viewer approaches the viewport. The video preview contacts
+YouTube only after the visitor chooses to play it.
 
 ## CV maintenance
 

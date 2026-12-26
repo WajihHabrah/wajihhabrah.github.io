@@ -98,7 +98,7 @@
     <div class="nav-inner">
       <a class="brand" href="../index.html">Wajih Habrah</a>
       <div class="nav-actions">
-        <a class="back-link" href="../index.html#projects">Back to work</a>
+        <a class="back-link" href="../index.html#projects"><svg class="icon directional" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back to work</a>
         <div class="language-switcher" role="group" aria-label="Choose language">
           <span class="language-link" lang="en" dir="ltr" title="English" aria-current="page"
             aria-label="English">EN</span><a class="language-link" lang="sv" dir="ltr" title="Svenska"
@@ -114,9 +114,9 @@
     <div>
       <p class="category">Master’s thesis · Biomedical Engineering</p>
       <h1>Robotic Phantom Knee &amp; Digital Twin</h1>
-      <p class="summary">A master’s thesis bringing mechanical design, embedded sensing, ROS 2 and Unity together in a
-        bench-top platform for early-stage exoskeleton and rehabilitation-robotics research.</p>
+      <p class="summary">I built a robotic knee and connected it to a Unity digital twin to study how exoskeletons interact with the joint. In subsystem tests, data streamed reliably over ROS–TCP and the pneumatic system tracked its target pressure. The complete system still needs validation.</p>
       <div class="action-links header-actions">
+        <a class="button" href="#demonstration"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z"/></svg>Watch the demonstration</a>
         <a class="button secondary" href="https://hdl.handle.net/20.500.12380/311285" target="_blank"
           rel="noopener noreferrer">Read the official thesis</a>
       </div>
@@ -141,8 +141,8 @@
     <div class="page-navigation" role="navigation" aria-label="Project sections">
       <div class="page-navigation-links">
         <a href="#overview">Overview</a><a href="#demonstration">Demonstration</a><a href="#interactive-explorer">3D
-          explorer</a><a href="#contribution">My contribution</a><a href="#architecture">Architecture</a><a
-          href="#components">Components</a><a href="#results">Results</a><a href="#publication">Thesis</a>
+          explorer</a><a href="#contribution">My contribution</a><a href="#architecture">Architecture</a><a href="#results">Results</a><a
+          href="#components">Components</a><a href="#publication">Thesis</a>
       </div>
     </div>
     <section id="overview">
@@ -185,6 +185,7 @@
           ×
         </button>
 
+        <a class="dialog-original" href="../assets/images/projects/robotic-phantom-knee-overview.png" target="_blank" rel="noopener noreferrer">Open full-size image<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
         <img class="dialog-image" src="../assets/images/projects/robotic-phantom-knee-overview.png"
           alt="Enlarged transparent rendering of the Robotic Phantom Knee and its internal components" loading="lazy"
           decoding="async" width="2098" height="1248">
@@ -195,10 +196,12 @@
       <h2>Project Demonstration</h2>
       <p>See the operating principle, modelling and fabrication, assembly, hardware integration, Unity interface and
         partial-system testing.</p>
-      <div class="video-container">
-        <iframe src="https://www.youtube.com/embed/lWRFAtuQzvM" title="Robotic Phantom Knee project demonstration"
-          width="560" height="315" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <div class="video-container" data-video-id="lWRFAtuQzvM" data-video-title="Robotic Phantom Knee project demonstration">
+        <a class="video-launch" href="https://www.youtube.com/watch?v=lWRFAtuQzvM">
+          <img src="../assets/images/projects/robotic-phantom-knee-overview.png" alt=""
+            width="2098" height="1248" loading="lazy" decoding="async">
+          <span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z"/></svg>Play demonstration (YouTube)</span>
+        </a>
       </div>
     </section>
     <section id="interactive-explorer">
@@ -216,9 +219,10 @@
               alt="Mechanical assembly of the robotic phantom knee" loading="lazy" decoding="async" width="2098"
               height="1248">
             <div class="model-intro-copy">
-              <p id="model-message" role="status">The image is always available. Exploring individual parts requires
-                JavaScript and 3D graphics support.</p>
+              <p id="model-message" role="status" tabindex="-1">Rotate the assembly, isolate a component or inspect an exploded view.</p>
+              <noscript><p>Enable JavaScript to load the 3D model.</p></noscript>
               <div class="action-links">
+                <button class="button" type="button" id="load-model" aria-controls="interactive-model" hidden>Load 3D model (17 MB)</button>
                 <button class="button secondary" type="button" id="retry-model" hidden>Try again</button><a
                   href="../assets/images/projects/robotic-phantom-knee-overview.png" target="_blank"
                   rel="noopener noreferrer">View larger image</a>
@@ -264,7 +268,7 @@
 
           </div>
 
-          <div class="interactive-model" id="interactive-model"
+          <div class="interactive-model" id="interactive-model" role="group" tabindex="-1"
             aria-label="Interactive 3D model of the Robotic Phantom Knee" hidden="">
 
             <div class="model-interaction-hint" id="model-interaction-hint" aria-hidden="true">
@@ -349,6 +353,7 @@
           ×
         </button>
 
+        <a class="dialog-original" href="../assets/images/projects/robotic-phantom-knee-system-architecture.png" target="_blank" rel="noopener noreferrer">Open full-size image<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
         <img class="dialog-image" src="../assets/images/projects/robotic-phantom-knee-system-architecture.png"
           alt="Enlarged system architecture of the Robotic Phantom Knee Digital Twin" loading="lazy" decoding="async"
           width="4636" height="2037">
@@ -377,6 +382,33 @@
         <p>Commands travel from Unity to the physical system through ROS–TCP; actuator and sensor feedback update the
           digital representation. The interface supports state monitoring and experiment parameter adjustment.</p>
       </details>
+    </section>
+    <section id="results">
+      <h2>Testing, Results &amp; Limitations</h2>
+      <p>The thesis reports tests of individual subsystems and their integration. These are the key findings.</p>
+      <div class="results-grid">
+        <article class="information-card">
+          <h3>Digital communication</h3>
+          <p>Stable ROS–TCP data streaming during subsystem validation.</p>
+        </article>
+        <article class="information-card">
+          <h3>Pressure control</h3>
+          <p>Closed-loop pressure tracking suitable for bench-top pneumatic trials.</p>
+        </article>
+        <article class="information-card">
+          <h3>Safety handling</h3>
+          <p>Tests of the E-STOP and release-air functions.</p>
+        </article>
+        <article class="information-card">
+          <h3>Tracking and clamping</h3>
+          <p>The relative-motion band can be adjusted from 0° to ±90°.</p>
+        </article>
+      </div>
+      <p class="results-note">This is a research prototype. Further biomechanical characterization, stiffness evaluation
+        and comprehensive system-level validation remain areas for development. The thesis provides the experimental
+        setup and limitations.</p>
+      <a href="https://hdl.handle.net/20.500.12380/311285" target="_blank" rel="noopener noreferrer">Read the official
+        thesis</a>
     </section>
     <section id="components" class="component-inventory" aria-labelledby="components-title">
       <h2 id="components-title">Hardware &amp; Components</h2>
@@ -1082,34 +1114,6 @@
         </ul>
       </aside>
     </section>
-    <section id="results">
-      <h2>Testing, Results &amp; Limitations</h2>
-      <p>The thesis documents subsystem and partial-system evaluation. Findings reported in the official thesis abstract
-        include the following:</p>
-      <div class="results-grid">
-        <article class="information-card">
-          <h3>Digital communication</h3>
-          <p>Stable ROS–TCP data streaming during subsystem validation.</p>
-        </article>
-        <article class="information-card">
-          <h3>Pressure control</h3>
-          <p>Closed-loop pressure tracking suitable for bench-top pneumatic trials.</p>
-        </article>
-        <article class="information-card">
-          <h3>Safety handling</h3>
-          <p>Tests of the E-STOP and release-air functions.</p>
-        </article>
-        <article class="information-card">
-          <h3>Tracking and clamping</h3>
-          <p>The relative-motion band can be adjusted from 0° to ±90°.</p>
-        </article>
-      </div>
-      <p class="results-note">This is a research prototype. Further biomechanical characterization, stiffness evaluation
-        and comprehensive system-level validation remain areas for development. The thesis provides the experimental
-        setup and limitations.</p>
-      <a href="https://hdl.handle.net/20.500.12380/311285" target="_blank" rel="noopener noreferrer">Read the official
-        thesis</a>
-    </section>
 
     <section id="publication">
       <h2>The Complete Thesis</h2>
@@ -1124,9 +1128,7 @@
         <p>I welcome conversations about medical robotics, digital twins, system integration and research opportunities.
         </p>
         <div class="project-cta-actions">
-          <a class="button" href="mailto:wajih.habrah@hotmail.com">Contact Me</a><a class="button secondary"
-            href="../assets/documents/wajih-habrah-cv-en.pdf" target="_blank" rel="noopener noreferrer"
-            hreflang="en">View CV (PDF)</a>
+          <a class="button" href="mailto:wajih.habrah@hotmail.com">Contact me</a>
         </div>
       </div>
     </section>

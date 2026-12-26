@@ -12,30 +12,31 @@ document.querySelectorAll('.site-nav').forEach((nav) => {
   if (!toggle || !links) return;
   nav.dataset.enhanced = 'true';
   toggle.hidden = false;
-  const closeMenu = () => {
-    nav.dataset.menuOpen = 'false';
-    toggle.setAttribute('aria-expanded', 'false');
+  const setMenuOpen = (open) => {
+    nav.dataset.menuOpen = String(open);
+    toggle.setAttribute('aria-expanded', String(open));
     // Update synchronously before the browser follows a section link.
     updateNavigationOffset();
+    // On small screens the links appear below Menu but precede it in the DOM.
+    if (open) links.querySelector('a[href]')?.focus({ preventScroll: true });
   };
   toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') !== 'true';
-    toggle.setAttribute('aria-expanded', String(open));
-    nav.dataset.menuOpen = String(open);
-    updateNavigationOffset();
+    setMenuOpen(nav.dataset.menuOpen !== 'true');
   });
   links.addEventListener('click', (event) => {
-    if (event.target.closest('a')) closeMenu();
+    if (nav.dataset.menuOpen === 'true' && event.target.closest('a')) setMenuOpen(false);
   });
   nav.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-      closeMenu();
+    if (event.key === 'Escape' && nav.dataset.menuOpen === 'true') {
+      setMenuOpen(false);
       toggle.focus();
     }
   });
-  document.addEventListener('click', (event) => {
-    if (!nav.contains(event.target)) closeMenu();
-  });
+  const closeOutside = (event) => {
+    if (nav.dataset.menuOpen === 'true' && !nav.contains(event.target)) setMenuOpen(false);
+  };
+  document.addEventListener('click', closeOutside);
+  document.addEventListener('focusin', closeOutside);
 });
 
 // One offset follows the real header height, including wrapping and text zoom.

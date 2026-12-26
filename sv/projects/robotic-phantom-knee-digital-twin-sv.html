@@ -105,7 +105,7 @@
     <div class="nav-inner">
       <a class="brand" href="../index.html">Wajih Habrah</a>
       <div class="nav-actions">
-        <a class="back-link" href="../index.html#projects">Tillbaka till projekten</a>
+        <a class="back-link" href="../index.html#projects"><svg class="icon directional" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Tillbaka till projekten</a>
         <div class="language-switcher" role="group" aria-label="Välj språk">
           <a class="language-link" lang="en" dir="ltr" title="English"
             href="../../projects/robotic-phantom-knee-digital-twin.html" hreflang="en"
@@ -121,9 +121,9 @@
     <div>
       <p class="category">Masterexamensarbete · Medicinsk teknik</p>
       <h1>Robotic Phantom Knee och digital tvilling</h1>
-      <p class="summary">Ett masterexamensarbete som förenar mekanisk konstruktion, inbyggda sensorer, ROS 2 och Unity i
-        en bänkbaserad plattform för tidig forskning om exoskelett och rehabiliteringsrobotik.</p>
+      <p class="summary">Jag byggde en robotmodell av ett knä och kopplade den till en digital tvilling i Unity för att studera samspelet mellan exoskelettet och knäleden. Vid delsystemstester var dataöverföringen via ROS–TCP stabil och lufttrycket följde börvärdet. Hela systemet återstår att validera.</p>
       <div class="action-links header-actions">
+        <a class="button" href="#demonstration"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z"/></svg>Se demonstrationen</a>
         <a class="button secondary" href="https://hdl.handle.net/20.500.12380/311285" target="_blank"
           rel="noopener noreferrer" hreflang="en">Läs examensarbetet hos Chalmers</a>
       </div>
@@ -149,7 +149,7 @@
       <div class="page-navigation-links">
         <a href="#overview">Översikt</a><a href="#demonstration">Demonstration</a><a
           href="#interactive-explorer">3D-visning</a><a href="#contribution">Mitt bidrag</a><a
-          href="#architecture">Arkitektur</a><a href="#components">Komponenter</a><a href="#results">Resultat</a><a
+          href="#architecture">Arkitektur</a><a href="#results">Resultat</a><a href="#components">Komponenter</a><a
           href="#publication">Examensarbete</a>
       </div>
     </div>
@@ -194,6 +194,7 @@
           ×
         </button>
 
+        <a class="dialog-original" href="../../assets/images/projects/robotic-phantom-knee-overview.png" target="_blank" rel="noopener noreferrer">Öppna bilden i full storlek<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
         <img class="dialog-image" src="../../assets/images/projects/robotic-phantom-knee-overview.png"
           alt="Förstorad transparent rendering av Robotic Phantom Knee och dess inre komponenter" loading="lazy"
           decoding="async" width="2098" height="1248">
@@ -204,10 +205,12 @@
       <h2>Projektdemonstration</h2>
       <p>Se funktionsprincipen, modellering och tillverkning, montering, hårdvaruintegration, Unity-gränssnittet och
         testning av delar av systemet.</p>
-      <div class="video-container">
-        <iframe src="https://www.youtube.com/embed/lWRFAtuQzvM" title="Projektdemonstration av Robotic Phantom Knee"
-          width="560" height="315" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <div class="video-container" data-video-id="lWRFAtuQzvM" data-video-title="Projektdemonstration av Robotic Phantom Knee">
+        <a class="video-launch" href="https://www.youtube.com/watch?v=lWRFAtuQzvM">
+          <img src="../../assets/images/projects/robotic-phantom-knee-overview.png" alt=""
+            width="2098" height="1248" loading="lazy" decoding="async">
+          <span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z"/></svg>Spela upp demonstrationen (YouTube)</span>
+        </a>
       </div>
     </section>
     <section id="interactive-explorer">
@@ -225,9 +228,10 @@
               alt="Den robotbaserade knäfantomens mekaniska konstruktion" loading="lazy" decoding="async" width="2098"
               height="1248">
             <div class="model-intro-copy">
-              <p id="model-message" role="status">Bilden finns alltid tillgänglig. För att utforska enskilda delar
-                behövs JavaScript och stöd för 3D-grafik.</p>
+              <p id="model-message" role="status" tabindex="-1">Rotera modellen, isolera en komponent eller granska en sprängvy.</p>
+              <noscript><p>Aktivera JavaScript för att ladda 3D-modellen.</p></noscript>
               <div class="action-links">
+                <button class="button" type="button" id="load-model" aria-controls="interactive-model" hidden>Ladda 3D-modellen (17 MB)</button>
                 <button class="button secondary" type="button" id="retry-model" hidden>Försök igen</button><a
                   href="../../assets/images/projects/robotic-phantom-knee-overview.png" target="_blank"
                   rel="noopener noreferrer">Visa större bild</a>
@@ -273,7 +277,7 @@
 
           </div>
 
-          <div class="interactive-model" id="interactive-model"
+          <div class="interactive-model" id="interactive-model" role="group" tabindex="-1"
             aria-label="Interaktiv 3D-modell av Robotic Phantom Knee" hidden="">
 
             <div class="model-interaction-hint" id="model-interaction-hint" aria-hidden="true">
@@ -359,6 +363,7 @@
           ×
         </button>
 
+        <a class="dialog-original" href="../../assets/images/projects/robotic-phantom-knee-system-architecture.png" target="_blank" rel="noopener noreferrer">Öppna bilden i full storlek<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
         <img class="dialog-image" src="../../assets/images/projects/robotic-phantom-knee-system-architecture.png"
           alt="Förstorad bild av systemarkitekturen för Robotic Phantom Knee och dess digitala tvilling" loading="lazy"
           decoding="async" width="4636" height="2037">
@@ -388,6 +393,33 @@
           uppdaterar den digitala representationen. Gränssnittet används för att övervaka systemets tillstånd och
           justera experimentparametrar.</p>
       </details>
+    </section>
+    <section id="results">
+      <h2>Testning, resultat och begränsningar</h2>
+      <p>I examensarbetet utvärderade jag enskilda delsystem och hur de fungerade tillsammans.</p>
+      <div class="results-grid">
+        <article class="information-card">
+          <h3>Digital kommunikation</h3>
+          <p>Stabil dataöverföring via ROS–TCP vid validering av delsystem.</p>
+        </article>
+        <article class="information-card">
+          <h3>Tryckreglering</h3>
+          <p>Tryckföljning med återkopplad reglering, lämplig för pneumatiska bänkförsök.</p>
+        </article>
+        <article class="information-card">
+          <h3>Säkerhetsfunktioner</h3>
+          <p>Tester av nödstopp och lufttömning.</p>
+        </article>
+        <article class="information-card">
+          <h3>Följning och rörelsebegränsning</h3>
+          <p>Bandet för relativ rörelse kan justeras från 0° till ±90°.</p>
+        </article>
+      </div>
+      <p class="results-note">Detta är en forskningsprototyp. Fortsatt biomekanisk karakterisering, utvärdering av
+        styvhet och heltäckande validering på systemnivå återstår som utvecklingsområden. Examensarbetet beskriver
+        försöksuppställningen och begränsningarna.</p>
+      <a href="https://hdl.handle.net/20.500.12380/311285" target="_blank" rel="noopener noreferrer" hreflang="en">Läs
+        examensarbetet hos Chalmers</a>
     </section>
     <section id="components" class="component-inventory" aria-labelledby="components-title">
       <h2 id="components-title">Hårdvara &amp; komponenter</h2>
@@ -1100,34 +1132,6 @@
         </ul>
       </aside>
     </section>
-    <section id="results">
-      <h2>Testning, resultat och begränsningar</h2>
-      <p>Examensarbetet dokumenterar utvärdering av delsystem och delar av den integrerade plattformen. I det officiella
-        sammandraget redovisas bland annat följande resultat:</p>
-      <div class="results-grid">
-        <article class="information-card">
-          <h3>Digital kommunikation</h3>
-          <p>Stabil dataöverföring via ROS–TCP vid validering av delsystem.</p>
-        </article>
-        <article class="information-card">
-          <h3>Tryckreglering</h3>
-          <p>Tryckföljning med återkopplad reglering, lämplig för pneumatiska bänkförsök.</p>
-        </article>
-        <article class="information-card">
-          <h3>Säkerhetsfunktioner</h3>
-          <p>Tester av nödstopp och lufttömning.</p>
-        </article>
-        <article class="information-card">
-          <h3>Följning och rörelsebegränsning</h3>
-          <p>Bandet för relativ rörelse kan justeras från 0° till ±90°.</p>
-        </article>
-      </div>
-      <p class="results-note">Detta är en forskningsprototyp. Fortsatt biomekanisk karakterisering, utvärdering av
-        styvhet och heltäckande validering på systemnivå återstår som utvecklingsområden. Examensarbetet beskriver
-        försöksuppställningen och begränsningarna.</p>
-      <a href="https://hdl.handle.net/20.500.12380/311285" target="_blank" rel="noopener noreferrer" hreflang="en">Läs
-        examensarbetet hos Chalmers</a>
-    </section>
 
     <section id="publication">
       <h2>Läs hela examensarbetet</h2>
@@ -1142,9 +1146,7 @@
         <p>Jag är intresserad av samtal om medicinsk robotik, digitala tvillingar, systemintegration och
           forskningsmöjligheter.</p>
         <div class="project-cta-actions">
-          <a class="button" href="mailto:wajih.habrah@hotmail.com">Kontakta mig</a><a class="button secondary"
-            href="../../assets/documents/wajih-habrah-cv-sv.pdf" target="_blank" rel="noopener noreferrer"
-            hreflang="sv">Visa CV (PDF)</a>
+          <a class="button" href="mailto:wajih.habrah@hotmail.com">Kontakta mig</a>
         </div>
       </div>
     </section>

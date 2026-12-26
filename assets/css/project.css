@@ -3,8 +3,9 @@
    ========================= */
 
 header {
-    padding: 56px 24px;
-    background: var(--surface);
+    padding: 52px 32px;
+    background: linear-gradient(110deg, #fff, #f1f6ff);
+    border-bottom: 1px solid var(--border);
 }
 
 header > div {
@@ -13,7 +14,8 @@ header > div {
 }
 
 .category {
-    margin-bottom: 10px;
+    margin: 0 0 14px;
+    font-size: .9rem;
     color: var(--primary);
     font-weight: bold;
     text-transform: uppercase;
@@ -27,9 +29,9 @@ h1 {
 }
 
 .summary {
-    max-width: 850px;
-    font-size: 1.2rem;
-    color: #4b5563;
+    max-width: 78ch;
+    font-size: 1.16rem;
+    color: var(--text-muted);
 }
 
 .coursework-logo-link {
@@ -66,16 +68,15 @@ h1 {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
-    max-width: 900px;
-    margin: 28px 0 0;
+    max-width: var(--content-width);
+    margin: 34px 0 0;
     padding: 0;
 }
 
 .experience-fact {
-    padding: 16px 18px;
-    background: var(--soft-blue);
-    border: 1px solid #dbeafe;
-    border-radius: var(--radius);
+    padding-inline: 16px 8px;
+    border-inline-start: 2px solid #a6c5f8;
+    overflow-wrap: anywhere;
 }
 
 .experience-fact dt {
@@ -137,14 +138,13 @@ main {
 }
 
 .page-navigation-links a {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
     padding: 6px 11px;
     color: var(--primary);
-    background: var(--soft-blue);
-    border: 1px solid #dbeafe;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    font-weight: 700;
+    border-radius: 6px;
+    font-size: .94rem;
+    font-weight: 630;
     text-decoration: none;
 }
 
@@ -780,7 +780,7 @@ main {
     width: min(1500px, 96vw);
     max-width: 96vw;
 
-    padding: 48px 18px 18px;
+    padding: 54px 18px 18px;
 
     background: var(--surface);
     border: 0;
@@ -791,6 +791,18 @@ main {
 
 .image-dialog::backdrop {
     background: rgba(0, 0, 0, 0.78);
+}
+
+.dialog-original {
+    position: absolute;
+    inset-block-start: 12px;
+    inset-inline-start: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: calc(100% - 74px);
+    font-size: .92rem;
+    font-weight: 600;
 }
 
 .dialog-image {
@@ -922,19 +934,37 @@ html[dir="rtl"] .case-study-label {
 .technical-details summary { cursor: pointer; color: var(--primary-dark); font-weight: 650; }
 .technical-details p { margin-bottom: 0; }
 .video-launch { position: absolute; inset: 0; display: grid; place-items: center; background: white; }
-.video-launch img { width: 100%; height: 100%; object-fit: contain; opacity: .72; }
-.video-launch > span { position: absolute; margin: 20px; padding: 14px 20px; border-radius: 8px; background: #1e40af; color: white; text-align: center; font-weight: 650; }
+.video-launch img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: .72; }
+.video-launch > span { display: flex; align-items: center; gap: 10px; position: absolute; margin: 12px; padding: 12px 16px; border-radius: 9px; background: var(--primary-dark); color: white; text-align: center; font-weight: 650; }
 .model-intro { overflow: hidden; background: white; border: 1px solid var(--border); border-radius: 12px; }
-.model-intro > img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+.model-intro > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
 .model-intro-copy { padding: 22px; }
 .model-intro-copy p { margin-top: 0; }
 .model-intro button { cursor: pointer; }
+.video-launch:focus-visible { outline-offset: -5px; }
+@media (min-width: 760px) {
+    .model-intro { display: grid; align-items: center; grid-template-columns: 1.15fr 1fr; gap: 18px; padding: 22px; }
+    .model-intro-copy .action-links { flex-direction: column; align-items: start; }
+}
+@media (max-width: 700px) {
+    .summary { font-size: 1.05rem; }
+    .page-navigation { padding: 12px; }
+    .page-navigation-links { gap: 4px; }
+    .page-navigation-links a { padding-inline: 8px; }
+    .model-intro-copy { padding: 16px; }
+    .header-actions .button { padding-inline: 14px; font-size: .94rem; }
+}
+
 .model-keyboard-help { color: var(--text-muted); font-size: .9rem; }
 .part-select-label { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; width: 100%; font-size: .95rem; }
 .part-select-label select { min-height: 42px; width: min(100%,420px); padding: 7px 10px; background: white; border: 1px solid var(--border); border-radius: 6px; color: var(--text); }
 .interactive-model canvas:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
-@media (max-width: 700px) { .case-intro-grid, .results-grid { grid-template-columns: 1fr; } header { padding: 38px 24px; } }
-@media (max-width: 480px) { header { padding-inline: 16px; } .image-dialog { padding-inline: 10px; } }
+@media (max-width: 700px) { .case-intro-grid, .results-grid { grid-template-columns: 1fr; } header { padding: 34px 20px; } }
+@media (max-width: 480px) {
+    .header-actions .button { width: 100%; }
+    .image-dialog { padding-inline: 10px; }
+}
+@media (max-width: 370px) { header { padding-inline: 14px; } }
 
 /* Optional, contextual model guidance. The original hand motion remains
    synchronized with the camera; the compact guide never captures canvas drags. */

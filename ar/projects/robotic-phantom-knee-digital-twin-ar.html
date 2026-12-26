@@ -87,7 +87,7 @@
     <div class="nav-inner">
       <a class="brand" href="../index.html">وجيه هبره</a>
       <div class="nav-actions">
-        <a class="back-link" href="../index.html#projects">العودة إلى الأعمال</a>
+        <a class="back-link" href="../index.html#projects"><svg class="icon directional" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>العودة إلى الأعمال</a>
         <div class="language-switcher" role="group" aria-label="اختر اللغة">
           <a class="language-link" lang="en" dir="ltr" title="English"
             href="../../projects/robotic-phantom-knee-digital-twin.html" hreflang="en"
@@ -103,9 +103,9 @@
     <div>
       <p class="category">رسالة ماجستير · الهندسة الطبية</p>
       <h1>الركبة الروبوتية المحاكية والتوأم الرقمي</h1>
-      <p class="summary">مشروع ماجستير يجمع التصميم الميكانيكي والأنظمة المدمجة و ROS 2 (Robotic Operating System)
-        و Unity في منصة مخبرية لاختبار الهياكل الخارجية وروبوتات إعادة التأهيل في مراحل تطويرها المبكرة.</p>
+      <p class="summary">طوّرت نموذجًا روبوتيًا للركبة وربطته بتوأم رقمي في <bdi>Unity</bdi> لدراسة تفاعل الهيكل الخارجي مع المفصل. أظهرت اختبارات الأنظمة الفرعية استقرار نقل البيانات عبر <bdi>ROS–TCP</bdi> وقدرة النظام الهوائي على تتبّع الضغط المطلوب. ما زال الأداء الكلي للنظام بحاجة إلى التحقق.</p>
       <div class="action-links header-actions">
+        <a class="button" href="#demonstration"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z"/></svg>مشاهدة العرض العملي</a>
         <a class="button secondary" href="https://hdl.handle.net/20.500.12380/311285" target="_blank"
           rel="noopener noreferrer">قراءة
           الرسالة الرسمية</a>
@@ -131,8 +131,8 @@
     <div class="page-navigation" role="navigation" aria-label="أقسام المشروع">
       <div class="page-navigation-links">
         <a href="#overview">المشروع</a><a href="#demonstration">العرض العملي</a><a href="#interactive-explorer">النموذج
-          ثلاثي الأبعاد</a><a href="#contribution">مساهمتي</a><a href="#architecture">بنية النظام</a><a
-          href="#components">المكوّنات</a><a href="#results">النتائج</a><a href="#publication">الرسالة</a>
+          ثلاثي الأبعاد</a><a href="#contribution">مساهمتي</a><a href="#architecture">بنية النظام</a><a href="#results">النتائج</a><a
+          href="#components">المكوّنات</a><a href="#publication">الرسالة</a>
       </div>
     </div>
     <section id="overview">
@@ -163,6 +163,7 @@
       <dialog class="image-dialog" id="platform-overview-dialog" aria-label="نظرة عامة على النموذج">
         <button class="dialog-close" type="button" data-dialog-close
           aria-label="إغلاق الصورة المكبّرة للنظام">×</button>
+        <a class="dialog-original" href="../../assets/images/projects/robotic-phantom-knee-overview.png" target="_blank" rel="noopener noreferrer">فتح الصورة بالحجم الكامل<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
         <img class="dialog-image" src="../../assets/images/projects/robotic-phantom-knee-overview.png"
           alt="عرض مكبّر للركبة الروبوتية المحاكية ومكوّناتها الداخلية" loading="lazy" decoding="async" width="2098"
           height="1248">
@@ -171,10 +172,12 @@
     <section id="demonstration">
       <h2>العرض العملي</h2>
       <p>شاهد مبدأ التشغيل والنمذجة والتصنيع والتجميع وتكامل العتاد وواجهة Unity والاختبارات.</p>
-      <div class="video-container">
-        <iframe src="https://www.youtube.com/embed/lWRFAtuQzvM" title="العرض العملي لمشروع الركبة الروبوتية المحاكية"
-          width="560" height="315" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <div class="video-container" data-video-id="lWRFAtuQzvM" data-video-title="العرض العملي لمشروع الركبة الروبوتية المحاكية">
+        <a class="video-launch" href="https://www.youtube.com/watch?v=lWRFAtuQzvM">
+          <img src="../../assets/images/projects/robotic-phantom-knee-overview.png" alt=""
+            width="2098" height="1248" loading="lazy" decoding="async">
+          <span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z"/></svg>تشغيل العرض العملي على <bdi>YouTube</bdi></span>
+        </a>
       </div>
 
     </section>
@@ -190,9 +193,10 @@
               alt="نموذج التجميع الميكانيكي للركبة الروبوتية" loading="lazy" decoding="async" width="2098"
               height="1248">
             <div class="model-intro-copy">
-              <p id="model-message" role="status">الصورة متاحة دائماً. يتطلب استكشاف الأجزاء تشغيل
-                JavaScript ودعم الرسومات ثلاثية الأبعاد.</p>
+              <p id="model-message" role="status" tabindex="-1">يمكنك تدوير النموذج أو عزل أحد مكوّناته أو عرض أجزائه مفكّكة.</p>
+              <noscript><p>فعّل JavaScript لتحميل النموذج ثلاثي الأبعاد.</p></noscript>
               <div class="action-links">
+                <button class="button" type="button" id="load-model" aria-controls="interactive-model" hidden>تحميل النموذج ثلاثي الأبعاد (17 ميغابايت)</button>
                 <button class="button secondary" type="button" id="retry-model" hidden>إعادة
                   المحاولة</button><a href="../../assets/images/projects/robotic-phantom-knee-overview.png"
                   target="_blank" rel="noopener noreferrer">عرض الصورة بحجم أكبر</a>
@@ -214,7 +218,7 @@
               جزء</span>
           </div>
 
-          <div class="interactive-model" id="interactive-model"
+          <div class="interactive-model" id="interactive-model" role="group" tabindex="-1"
             aria-label="نموذج تفاعلي ثلاثي الأبعاد للركبة الروبوتية المحاكية" hidden="">
             <div class="model-interaction-hint" id="model-interaction-hint" aria-hidden="true">
               <img class="model-controls-prompt" src="../../assets/images/model-viewer-hand-prompt.svg" alt=""
@@ -279,6 +283,7 @@
 
       <dialog class="image-dialog" id="architecture-image-dialog" aria-label="بنية النظام">
         <button class="dialog-close" type="button" data-dialog-close aria-label="إغلاق صورة البنية المكبّرة">×</button>
+        <a class="dialog-original" href="../../assets/images/projects/robotic-phantom-knee-system-architecture.png" target="_blank" rel="noopener noreferrer">فتح الصورة بالحجم الكامل<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
         <img class="dialog-image" src="../../assets/images/projects/robotic-phantom-knee-system-architecture.png"
           alt="عرض مكبّر لبنية نظام التوأم الرقمي للركبة الروبوتية المحاكية" loading="lazy" decoding="async"
           width="4636" height="2037">
@@ -304,6 +309,32 @@
         <p>تُنقل الأوامر من Unity إلى النظام الفعلي عبر ROS–TCP، وتعود بيانات المشغلات والمستشعرات لتحديث
           التمثيل الرقمي. تتيح الواجهة متابعة الحالة وتعديل معلمات التجربة.</p>
       </details>
+    </section>
+    <section id="results">
+      <h2>الاختبارات والنتائج وحدود المشروع</h2>
+      <p>تتناول الرسالة اختبارات الأنظمة الفرعية وأداءها عند ربط بعضها ببعض.</p>
+      <div class="results-grid">
+        <article class="information-card">
+          <h3>الاتصال الرقمي</h3>
+          <p>تدفق مستقر للبيانات عبر ROS–TCP خلال اختبارات الأنظمة الفرعية.</p>
+        </article>
+        <article class="information-card">
+          <h3>تنظيم الضغط</h3>
+          <p>تتبّع الضغط ضمن حلقة تحكم مغلقة، بما يدعم التجارب المخبرية على النظام الهوائي.</p>
+        </article>
+        <article class="information-card">
+          <h3>وظائف السلامة</h3>
+          <p>اختبار التعامل مع الإيقاف الطارئ E-STOP ووظيفة تفريغ الهواء.</p>
+        </article>
+        <article class="information-card">
+          <h3>التتبّع والتقييد</h3>
+          <p>يمكن ضبط نطاق الحركة النسبية بين المشغّلين من <bdi dir="ltr">0°</bdi> إلى <bdi dir="ltr">±90°</bdi>.</p>
+        </article>
+      </div>
+      <p class="results-note">المنصة نموذج أولي بحثي. تبقى دراسة التمثيل الميكانيكي الحيوي، وتوصيف الصلابة،
+        والتحقق الأشمل على مستوى النظام مجالات لمزيد من العمل. تُعرض تفاصيل الإعدادات والقيود في الرسالة.</p>
+      <a href="https://hdl.handle.net/20.500.12380/311285" target="_blank" rel="noopener noreferrer">قراءة الرسالة
+        الرسمية</a>
     </section>
     <section id="components" class="component-inventory" aria-labelledby="components-title">
       <h2 id="components-title">العتاد والمكوّنات</h2>
@@ -1004,34 +1035,6 @@
         </ul>
       </aside>
     </section>
-    <section id="results">
-      <h2>الاختبارات والنتائج وحدود المشروع</h2>
-      <p>توثق الرسالة اختبارات الأنظمة الفرعية. شملت النتائج المبلغ عنها في ملخص الرسالة الرسمي
-        ما يلي:</p>
-      <div class="results-grid">
-        <article class="information-card">
-          <h3>الاتصال الرقمي</h3>
-          <p>تدفق مستقر للبيانات عبر ROS–TCP خلال اختبارات الأنظمة الفرعية.</p>
-        </article>
-        <article class="information-card">
-          <h3>تنظيم الضغط</h3>
-          <p>تتبّع الضغط ضمن حلقة تحكم مغلقة، بما يدعم التجارب المخبرية على النظام الهوائي.</p>
-        </article>
-        <article class="information-card">
-          <h3>وظائف السلامة</h3>
-          <p>اختبار التعامل مع الإيقاف الطارئ E-STOP ووظيفة تفريغ الهواء.</p>
-        </article>
-        <article class="information-card">
-          <h3>التتبّع والتقييد</h3>
-          <p>يمكن ضبط نطاق الحركة النسبية بين المشغّلين من <bdi dir="ltr">0°</bdi> إلى <bdi dir="ltr">±90°</bdi>.</p>
-        </article>
-      </div>
-      <p class="results-note">المنصة نموذج أولي بحثي. تبقى دراسة التمثيل الميكانيكي الحيوي، وتوصيف الصلابة،
-        والتحقق الأشمل على مستوى النظام مجالات لمزيد من العمل. تُعرض تفاصيل الإعدادات والقيود في الرسالة.</p>
-      <a href="https://hdl.handle.net/20.500.12380/311285" target="_blank" rel="noopener noreferrer">قراءة الرسالة
-        الرسمية</a>
-    </section>
-
 
     <section id="publication">
       <h2>الرسالة الكاملة</h2>
@@ -1045,9 +1048,7 @@
         <h2>للتواصل بشأن المشروع</h2>
         <p>أرحب بالنقاش حول الروبوتات الطبية والتوائم الرقمية وتكامل الأنظمة والفرص البحثية.</p>
         <div class="project-cta-actions">
-          <a class="button" href="mailto:wajih.habrah@hotmail.com">تواصل معي</a><a class="button secondary"
-            href="../../assets/documents/wajih-habrah-cv-ar.pdf" target="_blank" rel="noopener noreferrer"
-            hreflang="ar">عرض السيرة الذاتية (PDF)</a>
+          <a class="button" href="mailto:wajih.habrah@hotmail.com">تواصل معي</a>
         </div>
       </div>
     </section>

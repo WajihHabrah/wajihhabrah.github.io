@@ -20,19 +20,15 @@ with GitHub Pages.
   engineering, signal processing, control, rehabilitation engineering, medical
   imaging and related technical subjects.
 
-## Languages and CVs
+## Languages
 
-Each language has its own homepage, project pages, education pages and CV.
+Each language has its own homepage, projects and education pages.
 
-| Language | Homepage | CV file |
-| --- | --- | --- |
-| English | [`index.html`](index.html) | [`wajih-habrah-cv-en.pdf`](assets/documents/wajih-habrah-cv-en.pdf) |
-| Swedish | [`sv/index.html`](sv/index.html) | [`wajih-habrah-cv-sv.pdf`](assets/documents/wajih-habrah-cv-sv.pdf) |
-| Arabic | [`ar/index.html`](ar/index.html) | [`wajih-habrah-cv-ar.pdf`](assets/documents/wajih-habrah-cv-ar.pdf) |
-
-The website links each language version directly to its corresponding PDF. The
-CVs use the Swedish telephone number and Gothenburg location. Arabic uses the
-professional title **مهندس طبي**.
+| Language | Homepage |
+| --- | --- |
+| English | [English homepage](index.html) |
+| Swedish | [Svensk startsida](sv/index.html) |
+| Arabic | [الصفحة الرئيسية](ar/index.html) |
 
 ## Main website features
 
@@ -47,7 +43,7 @@ professional title **مهندس طبي**.
 - An interactive Three.js viewer for the Robotic Phantom Knee GLB model with
   orbit controls, component selection, exploded view, isolation, hiding,
   translation, rotation and reset controls.
-- Automatic 3D-model loading with localized progress, failure and unsupported
+- Visitor-initiated 3D model loading with localized progress, failure and unsupported
   graphics messages.
 - Mouse, touch and keyboard guidance for the 3D viewer, with a static image
   fallback when the interactive model is unavailable.
@@ -85,23 +81,16 @@ Commit the repository and push it to the branch configured as the GitHub Pages
 publishing source. No build command is required. Preserve the directory structure
 because page links and assets use relative paths.
 
-The 3D model is approximately 17 MB and begins downloading when a thesis project
-page opens. Three.js and YouTube also require an internet connection.
+The 3D model is approximately 17 MB. The viewer downloads Three.js and the model
+only after a visitor chooses to load it. The video preview makes no YouTube
+request until the visitor chooses to play it. Both features need internet access.
 
 ## CV maintenance
 
-The three finished CVs are stored directly in `assets/documents/`:
-
-```text
-wajih-habrah-cv-en.pdf
-wajih-habrah-cv-sv.pdf
-wajih-habrah-cv-ar.pdf
-```
-
-When replacing a CV, keep its existing filename so all corresponding homepage
-and project-page links continue to work. Update the English, Swedish and Arabic
-versions together when employment dates, contact details or qualifications
-change.
+The three CV PDFs stay in `assets/documents/` for future use. The site currently
+omits all CV links. Keep them out of the navigation, project actions and sitemap.
+The PDFs are still ordinary repository files and can be served by direct URL.
+Removing links does not provide access control.
 
 ## Project structure
 
@@ -151,15 +140,20 @@ wajihhabrah.github.io/
 │   │       └── smiths-medical-patient-warming-training.pdf
 │   │
 │   ├── images/
+│   │   ├── dial.svg
 │   │   ├── favicon.svg
 │   │   ├── model-viewer-hand-prompt.svg
 │   │   ├── wajih-habrah-portfolio-preview.png
 │   │   ├── wajih-habrah-profile.jpg
+│   │   ├── wajih-habrah-profile.webp
 │   │   ├── education/
 │   │   │   ├── chalmers-university-logo.png
-│   │   │   └── damascus-university-logo.png
+│   │   │   ├── chalmers-university-logo.webp
+│   │   │   ├── damascus-university-logo.png
+│   │   │   └── damascus-university-logo.webp
 │   │   └── projects/
 │   │       ├── clinical-engineering-hospital-technology.jpg
+│   │       ├── clinical-engineering-hospital-technology.webp
 │   │       ├── robotic-phantom-knee-overview.png
 │   │       └── robotic-phantom-knee-system-architecture.png
 │   │
@@ -188,7 +182,7 @@ wajihhabrah.github.io/
 - `project.css` controls project, clinical-engineering and coursework pages.
 - `project.js` controls mobile navigation, image dialogs and deferred video
   previews.
-- `model-loader.js` controls automatic model loading and localized status or
+- `model-loader.js` controls on-demand model loading and localized status or
   fallback messages.
 - `interactive-model.js` controls Three.js selection, camera movement, exploded
   view, object transforms and keyboard interaction.
@@ -199,6 +193,9 @@ metadata, language alternatives and sitemap entry together.
 
 ## Existing assets
 
+The portrait, hospital photo and university logos have compact WebP versions.
+When replacing one of these images, update both its original and WebP files.
+
 Keep all file names and relative paths stable, particularly the GLB model,
 interaction-guidance SVG, project images, university logos, CVs and training
 documents. The published thesis remains available through the official Chalmers
@@ -208,8 +205,8 @@ repository link used on the project pages.
 
 The portfolio has been checked for local page and asset references, language
 navigation, reciprocal language metadata, sitemap entries, structured metadata
-and JavaScript syntax. The CV update uses four verified links per language across
-the corresponding homepage and project pages.
+and JavaScript syntax. Verify that all three CV files remain in the project
+and that no HTML page links to a CV while the links are disabled.
 
 Before a major release, preview the mobile menu, language switching, image
 dialogs, video activation and interactive 3D controls in a desktop and mobile
